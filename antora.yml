@@ -15,3 +15,6 @@ ext:
       - dir: recipes
         files: '**/Dockerfile'
         into: modules/ROOT/examples
+      - dir: recipes
+        files: '**/*.png'
+        into: modules/ROOT/images

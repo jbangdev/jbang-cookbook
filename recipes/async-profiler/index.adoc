@@ -29,6 +29,16 @@ flame graph to explore its work. The checksum varies with how many iterations
 your machine completes.
 
 ifdef::env-site[]
+image::async-profiler/flame-graph.png[Flame graph with the Example stack on the left among JVM threads]
+endif::[]
+ifndef::env-site[]
+image::flame-graph.png[Flame graph with the Example stack on the left among JVM threads]
+endif::[]
+
+Wall-clock profiles show every thread, so JVM housekeeping threads appear
+beside your code. The `Example` stack is the one doing the work.
+
+ifdef::env-site[]
 .Source: Example.java
 [%collapsible]
 ====
