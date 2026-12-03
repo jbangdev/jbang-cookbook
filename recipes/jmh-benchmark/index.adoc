@@ -1,0 +1,63 @@
+= Benchmark a Java snippet
+
+Measure parsing a string as an integer with JMH, using a single Java file.
+
+== Try it
+
+You need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang].
+It selects Java 17 or newer and downloads JMH when needed.
+
+ifdef::env-site[]
+Save xref:attachment$jmh-benchmark/Benchmark.java[Benchmark.java] in any directory.
+endif::[]
+ifndef::env-site[]
+Save link:Benchmark.java[Benchmark.java] in any directory.
+endif::[]
+Open a terminal there and run:
+
+[source,shell]
+----
+jbang Benchmark.java
+----
+
+After roughly 12 seconds of warmup and measurement, plus startup time, JMH
+prints a result for `Benchmark.parseInteger` in `ns/op`.
+The file supplies the run settings: two JVM forks, each with three one-second
+warmup iterations and three one-second measurement iterations.
+
+ifdef::env-site[]
+.Source: Benchmark.java
+[%collapsible]
+====
+[source,java]
+----
+include::attachment$jmh-benchmark/Benchmark.java[]
+----
+====
+endif::[]
+
+== Measure your own code
+
+Replace `parseInteger` with your operation. Return its result so JMH consumes it,
+and use state or parameters for inputs instead of constants inside the method.
+Keep the package declaration and dependency lines; JMH needs its generated harness.
+
+Treat the sample result as a starting point. Numbers depend on your machine and
+JVM. For a longer run, override the settings on the command line:
+
+[source,shell]
+----
+jbang Benchmark.java -wi 5 -i 5 -w 1s -r 1s -f 3
+----
+
+== Next
+
+ifdef::env-site[]
+* xref:async-profiler/index.adoc[Find hot methods with async-profiler]
+* xref:runnable-reproducer/index.adoc[Share a small reproducible example]
+endif::[]
+ifndef::env-site[]
+* link:../async-profiler/index.adoc[Find hot methods with async-profiler]
+* link:../runnable-reproducer/index.adoc[Share a small reproducible example]
+endif::[]
+* https://github.com/openjdk/jmh/tree/master/jmh-samples[JMH samples and measurement advice]

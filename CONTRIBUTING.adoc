@@ -1,0 +1,59 @@
+= Contributing a recipe
+
+A recipe answers “How do I accomplish this task?” with the smallest useful,
+runnable example. Tutorials about individual directives belong in the reference docs.
+
+. Copy link:recipe-template.adoc[the template] into `recipes/<task-name>/index.adoc`.
+. Put all required example files beside that page. Prefer a single Java file.
+. Use a task-oriented title, exact commands, prerequisites, and an expected result.
+. Write for someone arriving directly from a search engine. Link the files before
+  the first command, say where to save them, and use filenames such as `hello.java`.
+  Never require a cookbook checkout or use `recipes/<task>/` in reader commands.
+  If no files are needed, say the command works from any directory.
+. Pin library versions and state the minimum Java version with `//JAVA`.
+  Avoid credentials, paid services, and unnecessary dependencies.
+. Add links on the repository landing page, `modules/ROOT/pages/index.adoc`,
+  and `modules/ROOT/partials/nav.adoc`.
+. Link to related recipes from the page itself. Keep CI mechanics in this guide
+  and the workflow, rather than making them a step in the reader's task.
+. Add an execution step to `.github/workflows/test-recipes.yml`.
+  Check a meaningful result, and let unexpected errors fail CI.
+
+== Check your change
+
+Test the documented commands in a fresh directory containing only the files a
+reader is told to save. For the Actions recipe, supply a sample project README.
+CI uses each recipe's directory as its working directory, or creates a disposable
+project, so its commands match that experience. Java checks run on Java 17 and 25.
+Reproduce those environments when changing Java requirements or annotation processing.
+
+The workflow checks CLI output, the reproducer's observation, catalog discovery,
+and a profiler report containing application frames. It also installs and removes
+a command in a temporary `JBANG_DIR`, tests the verifier's failure cases, and
+builds and runs the container with networking disabled at runtime.
+Publishing a catalog to GitHub remains a manual step.
+
+A reproducer may demonstrate undesirable behavior, but its automated check must
+have a clear contract. The seed reproducer exits successfully only when the
+documented observation holds. If you add a deliberately failing command, check
+its expected exit code and diagnostic in CI instead of ignoring every failure.
+
+Keep benchmarks short in CI and enable JMH's `-foe true` so failures propagate.
+The JMH smoke command is `jbang Benchmark.java -wi 1 -i 1 -w 100ms -r 100ms -f 1 -foe true`.
+Use longer runs for measurements; do not assert performance thresholds on shared runners.
+For recipes needing external services, explain what is tested automatically and
+provide a local check for the remaining steps.
+
+== Website content
+
+Collector publishes recipe `index.adoc` files as pages and adjacent Java files,
+catalogs, and example workflows as attachments. Dockerfiles are included in pages
+from Antora's examples family because extensionless files cannot be attachments.
+Add further patterns to `antora.yml` when introducing other example file types.
+Use `ifdef::env-site[]` for Antora attachment links and `ifndef::env-site[]`
+for relative GitHub links, following the existing recipes. Keep the recipe prose
+in one file; do not copy it into `modules/ROOT/pages`.
+
+Check the rendered page as a visitor: every source link resolves, its saved filename
+matches the command, included code comes from the tested file, and related recipe
+links work. A source file download must be the same file CI executes.

@@ -1,0 +1,35 @@
+= <Accomplish one concrete task>
+
+<One sentence describing the problem and the useful result.>
+
+== Try it
+
+<Link to JBang installation and mention only additional requirements for this task.>
+
+<Before the first command, link every required source file. Tell the reader what
+filename to save it as and where. Use Antora attachment links on the website and
+relative file links on GitHub, following an existing recipe.>
+
+<Tell the reader to open a terminal in the directory where they saved the files.
+If the command needs no files, say it can run from any directory.>
+
+[source,shell]
+----
+jbang <example>.java
+----
+
+== Expected result
+
+<Show the meaningful output or side effect and explain what success means.>
+
+== Adapt it
+
+<Describe the one or two changes a reader will probably need.>
+
+<Optionally include the actual source in a collapsible block so website readers
+can inspect it without leaving the page. Never maintain a pasted copy.>
+
+== Next
+
+<Link to one or two related recipes and the relevant reference documentation.
+Use Antora cross-references on the website and relative links on GitHub.>

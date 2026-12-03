@@ -1,0 +1,8 @@
+{
+  "aliases": {
+    "hello": {
+      "script-ref": "hello.java",
+      "description": "Greet someone using a catalog alias"
+    }
+  }
+}

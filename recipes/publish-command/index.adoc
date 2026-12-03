@@ -1,0 +1,81 @@
+= Publish a JBang command from GitHub
+
+Let others run your Java file with `jbang hello@YOUR_ACCOUNT Max`.
+They do not need to clone your repository.
+
+== Try it locally
+
+You need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang].
+Save both files in the same directory, keeping these filenames:
+
+ifdef::env-site[]
+* xref:attachment$publish-command/hello.java[hello.java] is the program.
+* xref:attachment$publish-command/jbang-catalog.json[jbang-catalog.json] gives it the alias `hello`.
+endif::[]
+ifndef::env-site[]
+* link:hello.java[hello.java] is the program.
+* link:jbang-catalog.json[jbang-catalog.json] gives it the alias `hello`.
+endif::[]
+
+Open a terminal in that directory and run:
+
+[source,shell]
+----
+jbang hello Max
+----
+
+JBang finds `jbang-catalog.json` in the current directory, resolves `hello.java`
+beside it, and prints `Hello Max!`. The Java file requests Java 17 or newer.
+
+ifdef::env-site[]
+.Source: jbang-catalog.json
+[%collapsible]
+====
+[source,json]
+----
+include::attachment$publish-command/jbang-catalog.json[]
+----
+====
+.Source: hello.java
+[%collapsible]
+====
+[source,java]
+----
+include::attachment$publish-command/hello.java[]
+----
+====
+endif::[]
+
+== Publish it
+
+. Create a public GitHub repository named `jbang-catalog` under your account or organization.
+. Put these two files at its root and commit them to its default branch.
+. Replace `YOUR_ACCOUNT` below with your GitHub account or organization:
+
+[source,shell]
+----
+jbang hello@YOUR_ACCOUNT Max
+----
+
+Share that command. Anyone with JBang can run it and get the same greeting.
+JBang may ask whether to trust the repository on the first run.
+
+If you use a different repository name, the command is
+`jbang hello@YOUR_ACCOUNT/YOUR_REPO Max`.
+
+== Publish your own tool
+
+Change the alias name and point `script-ref` at your file. For a released app,
+it can instead point to pinned Maven coordinates or a released JAR.
+
+== Next
+
+ifdef::env-site[]
+* xref:install-command/index.adoc[Install the command for everyday use]
+* xref:github-action/index.adoc[Run a Java script in GitHub Actions]
+endif::[]
+ifndef::env-site[]
+* link:../install-command/index.adoc[Install the command for everyday use]
+* link:../github-action/index.adoc[Run a Java script in GitHub Actions]
+endif::[]
+* https://www.jbang.dev/documentation/jbang/latest/publishing-app-catalogs.html[More catalog publishing options]

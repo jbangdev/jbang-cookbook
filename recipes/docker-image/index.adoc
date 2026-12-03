@@ -1,0 +1,65 @@
+= Build a container directly from Java source
+
+Build a runnable image from a Java file and a Dockerfile.
+You need Docker running; JBang runs inside the build, so you do not need it installed locally.
+
+== Get the files
+
+Choose an empty directory for this example.
+
+ifdef::env-site[]
+Save xref:attachment$docker-image/app.java[app.java] there, then save the following
+as `Dockerfile` in the same directory:
+
+[source,dockerfile]
+----
+include::example$docker-image/Dockerfile[]
+----
+endif::[]
+ifndef::env-site[]
+Save link:app.java[app.java] and link:Dockerfile[Dockerfile] in that directory.
+endif::[]
+
+== Build and run
+
+Open a terminal in that directory:
+
+[source,shell]
+----
+docker build -t hello .
+docker run --rm hello
+docker run --rm hello Max
+----
+
+The first run prints `Hello container!`; the second prints `Hello Max!`.
+The build downloads its base images and JDK. The finished image needs no network
+access: it contains the JAR and a Java 17 runtime, and runs as a non-root user.
+
+ifdef::env-site[]
+.Source: app.java
+[%collapsible]
+====
+[source,java]
+----
+include::attachment$docker-image/app.java[]
+----
+====
+endif::[]
+
+== Package your own code
+
+Replace `app.java` with your application. JBang's `export fatjar` includes its
+declared dependencies. Keep the build's Java version compatible with the runtime
+image's version. For immutable base images, replace their version tags with digests.
+
+== Next
+
+ifdef::env-site[]
+* xref:install-command/index.adoc[Install a Java file directly as a command]
+* xref:github-action/index.adoc[Use Java in your automation]
+endif::[]
+ifndef::env-site[]
+* link:../install-command/index.adoc[Install a Java file directly as a command]
+* link:../github-action/index.adoc[Use Java in your automation]
+endif::[]
+* https://www.jbang.dev/documentation/jbang/latest/exporting.html[Other export formats]

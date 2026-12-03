@@ -1,0 +1,36 @@
+= Run a Maven Central CLI without installing it
+
+Print an ASCII-art banner with JFiglet. You only need
+https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang];
+there are no example files to download.
+
+== Try it
+
+Run this from any directory:
+
+[source,shell]
+----
+jbang com.github.lalyos:jfiglet:0.0.9 'Hello JBang!'
+----
+
+You get a banner spelling `Hello JBang!`. The first run downloads JFiglet and
+its dependencies; JBang caches them for later runs.
+
+== Use another application
+
+Replace the quoted text with your message. To run another application, use its
+`groupId:artifactId:version` coordinates and put its arguments after them.
+Choose an executable application; a library may have no main class.
+If needed, put `--main fully.qualified.Main` before the coordinates.
+
+== Next
+
+ifdef::env-site[]
+* xref:install-command/index.adoc[Give an application a command name]
+* xref:publish-command/index.adoc[Share a command through a catalog]
+endif::[]
+ifndef::env-site[]
+* link:../install-command/index.adoc[Give an application a command name]
+* link:../publish-command/index.adoc[Share a command through a catalog]
+endif::[]
+* https://www.jbang.dev/documentation/jbang/latest/remote-execution.html[Other ways to run remote applications]

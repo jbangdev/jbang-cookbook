@@ -1,0 +1,63 @@
+= Profile a Java program with async-profiler
+
+See where a Java program spends its time in a flame graph.
+JBang loads the profiler as an agent, so your application needs no profiler dependency.
+
+== Try it
+
+You need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
+on Linux or macOS, on a platform supported by async-profiler.
+JBang selects Java 17 or newer and downloads the profiler when needed.
+
+ifdef::env-site[]
+Save xref:attachment$async-profiler/Example.java[Example.java] in any directory.
+endif::[]
+ifndef::env-site[]
+Save link:Example.java[Example.java] in any directory.
+endif::[]
+Open a terminal there and run:
+
+[source,shell]
+----
+jbang --javaagent=me.bechberger:ap-loader-all:4.4-13=start,event=wall,file=profile.html Example.java
+----
+
+After about five seconds the program prints a checksum and exits. Open
+`profile.html` from that directory in your browser. Search for `Example` in the
+flame graph to explore its work. The checksum varies with how many iterations
+your machine completes.
+
+ifdef::env-site[]
+.Source: Example.java
+[%collapsible]
+====
+[source,java]
+----
+include::attachment$async-profiler/Example.java[]
+----
+====
+endif::[]
+
+== Profile your own program
+
+Replace `Example.java` with your application. Keep it running long enough to
+collect useful samples, then let it exit normally so the profiler writes the report.
+
+The example samples wall-clock time, including time spent waiting. For CPU
+sampling, replace `event=wall` with `event=cpu`; on Linux this may require
+additional performance-counter permissions.
+
+For more detail in compiled Java frames, add `-R-XX:+UnlockDiagnosticVMOptions`
+and `-R-XX:+DebugNonSafepoints` before `--javaagent`.
+
+== Next
+
+ifdef::env-site[]
+* xref:jmh-benchmark/index.adoc[Measure an individual operation with JMH]
+* xref:runnable-reproducer/index.adoc[Share the program you are investigating]
+endif::[]
+ifndef::env-site[]
+* link:../jmh-benchmark/index.adoc[Measure an individual operation with JMH]
+* link:../runnable-reproducer/index.adoc[Share the program you are investigating]
+endif::[]
+* https://github.com/jvm-profiling-tools/ap-loader[Profiler agent options and supported platforms]

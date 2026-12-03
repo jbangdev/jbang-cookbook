@@ -1,0 +1,21 @@
+= JBang Recipes
+
+Small, runnable solutions to real-world Java tasks using JBang.
+Pick a task, save the linked example files, and run the command.
+You do not need to clone a repository. Each recipe tells you which files to save
+and where to run its commands, and lets you read the source on the page.
+
+* xref:run-maven-cli/index.adoc[Run a Maven Central CLI without installing it]
+* xref:runnable-reproducer/index.adoc[Share a runnable bug reproducer]
+* xref:jmh-benchmark/index.adoc[Benchmark a Java snippet with JMH]
+* xref:async-profiler/index.adoc[Profile a Java program with async-profiler]
+* xref:install-command/index.adoc[Turn a Java file into an installed command]
+* xref:publish-command/index.adoc[Publish a JBang command from GitHub]
+* xref:docker-image/index.adoc[Build a container directly from Java source]
+* xref:github-action/index.adoc[Use Java as a GitHub Actions scripting language]
+
+Most recipes need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang].
+It selects and downloads Java when needed. The container recipe only needs Docker.
+
+For detailed feature explanations, see the
+https://www.jbang.dev/documentation/jbang/latest/index.html[JBang reference documentation].

@@ -1,0 +1,68 @@
+= Share a runnable bug reproducer
+
+Give someone one Java file that demonstrates a problem and checks the result.
+This example shows why `BigDecimal("1.0")` and `BigDecimal("1.00")` compare
+as the same number but are not equal. That is documented behavior, not a JDK bug.
+
+== Try it
+
+You need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang].
+The file asks JBang for Java 17 or newer.
+
+ifdef::env-site[]
+Save xref:attachment$runnable-reproducer/reproduce.java[reproduce.java] in any directory.
+endif::[]
+ifndef::env-site[]
+Save link:reproduce.java[reproduce.java] in any directory.
+endif::[]
+Open a terminal there and run:
+
+[source,shell]
+----
+jbang reproduce.java
+----
+
+[source,text]
+----
+equals: false
+compareTo: 0
+Reproduced: same numeric value, different scale.
+----
+
+`equals` considers scale; `compareTo` compares numeric value.
+The program exits successfully when this observation holds and throws an
+exception if it changes.
+
+ifdef::env-site[]
+.Source: reproduce.java
+[%collapsible]
+====
+[source,java]
+----
+include::attachment$runnable-reproducer/reproduce.java[]
+----
+====
+endif::[]
+
+== Share your own case
+
+Replace the values and check with the smallest case that demonstrates your issue.
+Add pinned `//DEPS group:artifact:version` lines if it needs a library.
+Attach the file to your issue, along with the command, expected and actual output,
+and the Java and JBang versions used to reproduce it.
+The recipient downloads the file and runs the same `jbang reproduce.java` command.
+
+You can also publish it as a GitHub Gist and pass the gist URL directly to JBang.
+The recipient then needs only the command you share.
+
+== Next
+
+ifdef::env-site[]
+* xref:jmh-benchmark/index.adoc[Measure a slow operation with JMH]
+* xref:async-profiler/index.adoc[Find where the program spends its time]
+endif::[]
+ifndef::env-site[]
+* link:../jmh-benchmark/index.adoc[Measure a slow operation with JMH]
+* link:../async-profiler/index.adoc[Find where the program spends its time]
+endif::[]
+* https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html[BigDecimal's equality contract]

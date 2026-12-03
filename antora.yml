@@ -1,0 +1,17 @@
+name: recipes
+title: JBang Recipes
+version: ~
+nav:
+  - modules/ROOT/nav.adoc
+ext:
+  collector:
+    scan:
+      - dir: recipes
+        files: '**/index.adoc'
+        into: modules/ROOT/pages
+      - dir: recipes
+        files: ['**/*.java', '**/jbang-catalog.json', '**/workflow.yml']
+        into: modules/ROOT/attachments
+      - dir: recipes
+        files: '**/Dockerfile'
+        into: modules/ROOT/examples

@@ -1,0 +1,104 @@
+name: Test recipes
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recipes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ['17', '25']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - uses: jbangdev/setup-jbang@main
+        with:
+          version: '0.141.0'
+      - name: Run a Maven Central CLI
+        shell: bash
+        run: |
+          jbang --java ${{ matrix.java }} com.github.lalyos:jfiglet:0.0.9 'Hello JBang!' > banner.txt
+          cat banner.txt
+          grep -q '[^[:space:]]' banner.txt
+      - name: Run the reproducer
+        working-directory: recipes/runnable-reproducer
+        run: jbang --java ${{ matrix.java }} reproduce.java
+      - name: Execute a JMH smoke test
+        working-directory: recipes/jmh-benchmark
+        run: jbang --java ${{ matrix.java }} Benchmark.java -wi 1 -i 1 -w 100ms -r 100ms -f 1 -foe true
+      - name: Capture an async-profiler flame graph
+        working-directory: recipes/async-profiler
+        shell: bash
+        run: |
+          jbang --java ${{ matrix.java }} --javaagent=me.bechberger:ap-loader-all:4.4-13=start,event=wall,file=profile.html Example.java
+          test -s profile.html
+          grep -q 'Example' profile.html
+      - name: Install and run a command from another directory
+        working-directory: recipes/install-command
+        shell: bash
+        env:
+          JBANG_DIR: ${{ runner.temp }}/cookbook-install
+        run: |
+          jbang app install --java ${{ matrix.java }} --name greet hello.java
+          cd "$RUNNER_TEMP"
+          output=$("$JBANG_DIR/bin/greet" Max)
+          test "$output" = 'Hello Max!'
+          jbang app uninstall greet
+          test ! -e "$JBANG_DIR/bin/greet"
+      - name: Resolve and run a catalog alias
+        working-directory: recipes/publish-command
+        shell: bash
+        run: |
+          output=$(jbang --java ${{ matrix.java }} hello Max)
+          test "$output" = 'Hello Max!'
+      - name: Run the GitHub Actions script
+        working-directory: recipes/github-action
+        shell: bash
+        run: |
+          project_dir=$(mktemp -d)
+          cp verify.java "$project_dir/"
+          printf '# Example project\n' > "$project_dir/README.md"
+          cd "$project_dir"
+          jbang --java ${{ matrix.java }} verify.java README.md
+      - name: Check the script's failure cases
+        working-directory: recipes/github-action
+        shell: bash
+        run: |
+          test_dir=$(mktemp -d)
+          touch "$test_dir/empty.adoc"
+          status=0
+          jbang --java ${{ matrix.java }} verify.java "$test_dir/missing.adoc" || status=$?
+          test "$status" -eq 1
+          status=0
+          jbang --java ${{ matrix.java }} verify.java "$test_dir/empty.adoc" || status=$?
+          test "$status" -eq 1
+          status=0
+          jbang --java ${{ matrix.java }} verify.java || status=$?
+          test "$status" -eq 2
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the container
+        working-directory: recipes/docker-image
+        run: docker build -t hello .
+      - name: Run without network access
+        shell: bash
+        run: |
+          output=$(docker run --rm --network none hello)
+          test "$output" = 'Hello container!'
+          output=$(docker run --rm --network none hello Max)
+          test "$output" = 'Hello Max!'

@@ -1,0 +1,88 @@
+= JBang Cookbook
+
+Small, runnable solutions to real-world Java tasks using https://www.jbang.dev[JBang].
+Start with a task, copy a command, and check the result.
+Each recipe provides its source files and short commands you can run on their own.
+
+== Before you start
+
+https://www.jbang.dev/documentation/jbang/latest/installation.html[Install JBang]
+JBang can download a suitable JDK when needed.
+The first run needs internet access to download dependencies.
+Follow a recipe's file links and save its example in a directory of your choice.
+You do not need to clone the cookbook.
+
+== Run a Java CLI without installing it
+
+Print a banner using an application from Maven Central:
+
+[source,shell]
+----
+jbang com.github.lalyos:jfiglet:0.0.9 'Hello JBang!'
+----
+
+link:recipes/run-maven-cli/index.adoc[Show recipe]
+
+== Share a runnable bug reproducer
+
+Capture a surprising result and verify it in one Java file.
+
+link:recipes/runnable-reproducer/index.adoc[Show recipe]
+
+== Benchmark a Java snippet
+
+Download one Java file and measure an operation with `jbang Benchmark.java`.
+
+link:recipes/jmh-benchmark/index.adoc[Show recipe]
+
+== Profile a Java program
+
+Capture an async-profiler flame graph without adding profiling code to your application.
+
+link:recipes/async-profiler/index.adoc[Show recipe]
+
+== Turn a Java file into an installed command
+
+Run a script from any directory using a command name of your choice.
+
+link:recipes/install-command/index.adoc[Show recipe]
+
+== Publish a command from GitHub
+
+Share a Java file through a catalog so others can run `jbang hello@YOUR_ACCOUNT`.
+
+link:recipes/publish-command/index.adoc[Show recipe]
+
+== Build a container from Java source
+
+Build with JBang and run the exported application in a Java runtime image.
+
+link:recipes/docker-image/index.adoc[Show recipe]
+
+== Use Java in GitHub Actions
+
+Check required repository files with a Java script you can also run locally.
+
+link:recipes/github-action/index.adoc[Show recipe]
+
+== Add a recipe
+
+Start with link:recipe-template.adoc[the template] and
+link:CONTRIBUTING.adoc[the contribution guide]. Keep each recipe focused on
+one task, with a working command and an observable result.
+Feature explanations belong in the
+https://www.jbang.dev/documentation/jbang/latest/index.html[JBang reference documentation].
+
+The link:.github/workflows/test-recipes.yml[CI workflow] exercises all eight recipes
+on Linux: Java checks use Java 17 and 25; a separate job builds and runs the container.
+Catalog publication remains a manual step. Benchmark timings are not pass/fail thresholds.
+
+== Website integration
+
+`antora.yml` defines the versionless `recipes` component. Antora Collector maps
+the recipe pages and Java downloads into the website build; `modules/ROOT`
+provides the landing page and navigation.
+
+To integrate later, add this repository's `main` branch to jbang.dev's Antora
+content sources and include `recipes:ROOT:partial$nav.adoc` in its navigation.
+The website owns the build, UI, URL style, and deployment.

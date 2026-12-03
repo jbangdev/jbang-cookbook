@@ -1,0 +1,79 @@
+= Use Java as a GitHub Actions scripting language
+
+Check that required project files exist and are nonempty, using the same Java
+script on your machine and in GitHub Actions.
+
+== Try it in your project
+
+You need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
+to run the check locally. The script requests Java 17 or newer.
+
+ifdef::env-site[]
+Save xref:attachment$github-action/verify.java[verify.java] in your project's root directory.
+endif::[]
+ifndef::env-site[]
+Save link:verify.java[verify.java] in your project's root directory.
+endif::[]
+Open a terminal there and run:
+
+[source,shell]
+----
+jbang verify.java README.md
+----
+
+Use your project's README filename if it differs from `README.md`.
+You get `OK: README.md` when the file exists and is nonempty. To check more files,
+add their names after it. A missing or empty file produces a diagnostic and exit
+code 1, which fails a workflow step.
+
+ifdef::env-site[]
+.Source: verify.java
+[%collapsible]
+====
+[source,java]
+----
+include::attachment$github-action/verify.java[]
+----
+====
+endif::[]
+
+== Run the same check on GitHub
+
+ifdef::env-site[]
+Save xref:attachment$github-action/workflow.yml[workflow.yml] as
+`.github/workflows/verify-files.yml` in your project, creating the directories if needed.
+endif::[]
+ifndef::env-site[]
+Save link:workflow.yml[workflow.yml] as `.github/workflows/verify-files.yml`
+in your project, creating the directories if needed.
+endif::[]
+Keep `verify.java` at the project root. The workflow installs Java and JBang,
+then runs the same `jbang verify.java README.md` check.
+Change the filename in its last line if you changed it above.
+
+ifdef::env-site[]
+.Source: workflow.yml
+[%collapsible]
+====
+[source,yaml]
+----
+include::attachment$github-action/workflow.yml[]
+----
+====
+endif::[]
+
+Commit both files and push to GitHub. The workflow runs on pushes and pull
+requests; you can also start it from the repository's Actions tab.
+Your Java check needs no Maven or Gradle project.
+
+== Next
+
+ifdef::env-site[]
+* xref:publish-command/index.adoc[Share a script as a catalog command]
+* xref:docker-image/index.adoc[Package your application in a container]
+endif::[]
+ifndef::env-site[]
+* link:../publish-command/index.adoc[Share a script as a catalog command]
+* link:../docker-image/index.adoc[Package your application in a container]
+endif::[]
+* https://github.com/jbangdev/setup-jbang[JBang setup action options]

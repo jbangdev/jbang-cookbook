@@ -1,0 +1,73 @@
+= Turn a Java file into an installed command
+
+Run your Java file from any directory by giving it a command name.
+
+== Try it
+
+You need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang].
+The file asks JBang for Java 17 or newer.
+
+ifdef::env-site[]
+Save xref:attachment$install-command/hello.java[hello.java] somewhere you want to keep it.
+endif::[]
+ifndef::env-site[]
+Save link:hello.java[hello.java] somewhere you want to keep it.
+endif::[]
+Open a terminal in that directory and try the file:
+
+[source,shell]
+----
+jbang hello.java Max
+----
+
+It prints `Hello Max!`. Now install it as `greet`:
+
+[source,shell]
+----
+jbang app install --name greet hello.java
+----
+
+If JBang's app directory is not already on your `PATH`, run `jbang app setup`
+once and open a new terminal. This updates your shell configuration.
+Then, from any directory, run:
+
+[source,shell]
+----
+greet Max
+----
+
+You get the same greeting. Keep `hello.java` in place: the installed command
+refers to that file.
+
+ifdef::env-site[]
+.Source: hello.java
+[%collapsible]
+====
+[source,java]
+----
+include::attachment$install-command/hello.java[]
+----
+====
+endif::[]
+
+== Use your own script
+
+Replace `hello.java` with your file and choose a command name with `--name`.
+To remove this example command:
+
+[source,shell]
+----
+jbang app uninstall greet
+----
+
+== Next
+
+ifdef::env-site[]
+* xref:publish-command/index.adoc[Let other people run your command]
+* xref:docker-image/index.adoc[Package a Java file in a container]
+endif::[]
+ifndef::env-site[]
+* link:../publish-command/index.adoc[Let other people run your command]
+* link:../docker-image/index.adoc[Package a Java file in a container]
+endif::[]
+* https://www.jbang.dev/documentation/jbang/latest/app-installation.html[Application installation options]
