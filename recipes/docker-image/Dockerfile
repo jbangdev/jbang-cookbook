@@ -1,4 +1,4 @@
-FROM jbangdev/jbang-action:0.141.0 AS build
+FROM jbangdev/jbang-action:0.144.0 AS build
 WORKDIR /work
 COPY app.java .
 RUN jbang export fatjar --java 17 --output app.jar app.java

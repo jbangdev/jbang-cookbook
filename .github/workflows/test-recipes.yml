@@ -22,9 +22,9 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
-      - uses: jbangdev/setup-jbang@main
+      - uses: jbangdev/setup-jbang@v0.1.1
         with:
-          version: '0.141.0'
+          version: '0.144.0'
       - name: Run a Maven Central CLI
         shell: bash
         run: |

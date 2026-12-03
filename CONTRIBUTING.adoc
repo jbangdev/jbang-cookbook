@@ -12,6 +12,8 @@ runnable example. Tutorials about individual directives belong in the reference 
   If no files are needed, say the command works from any directory.
 . Pin library versions and state the minimum Java version with `//JAVA`.
   Avoid credentials, paid services, and unnecessary dependencies.
+  When bumping the pinned JBang version, update it everywhere it appears:
+  the CI workflow, the Actions recipe's `workflow.yml`, and the container recipe's `Dockerfile`.
 . Add links on the repository landing page, `modules/ROOT/pages/index.adoc`,
   and `modules/ROOT/partials/nav.adoc`.
 . Link to related recipes from the page itself. Keep CI mechanics in this guide
