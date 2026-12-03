@@ -6,6 +6,7 @@
 package cookbook;
 
 import java.util.concurrent.TimeUnit;
+import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
 import org.openjdk.jmh.annotations.Fork;
 import org.openjdk.jmh.annotations.Measurement;
@@ -22,11 +23,11 @@ import org.openjdk.jmh.annotations.Warmup;
 @Warmup(iterations = 3, time = 1)
 @Measurement(iterations = 3, time = 1)
 @Fork(2)
-public class Benchmark {
+public class ParseBench {
     @Param({"123456"})
     public String text;
 
-    @org.openjdk.jmh.annotations.Benchmark
+    @Benchmark
     public int parseInteger() {
         return Integer.parseInt(text);
     }

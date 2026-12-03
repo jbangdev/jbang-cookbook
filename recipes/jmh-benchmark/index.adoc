@@ -1,4 +1,4 @@
-= Benchmark a Java snippet
+= Benchmark a Java snippet with JMH
 
 Measure parsing a string as an integer with JMH, using a single Java file.
 
@@ -8,30 +8,30 @@ You need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBan
 It selects Java 17 or newer and downloads JMH when needed.
 
 ifdef::env-site[]
-Save xref:attachment$jmh-benchmark/Benchmark.java[Benchmark.java] in any directory.
+Save xref:attachment$jmh-benchmark/ParseBench.java[ParseBench.java] in any directory.
 endif::[]
 ifndef::env-site[]
-Save link:Benchmark.java[Benchmark.java] in any directory.
+Save link:ParseBench.java[ParseBench.java] in any directory.
 endif::[]
 Open a terminal there and run:
 
 [source,shell]
 ----
-jbang Benchmark.java
+jbang ParseBench.java
 ----
 
 After roughly 12 seconds of warmup and measurement, plus startup time, JMH
-prints a result for `Benchmark.parseInteger` in `ns/op`.
+prints a result for `ParseBench.parseInteger` in `ns/op`.
 The file supplies the run settings: two JVM forks, each with three one-second
 warmup iterations and three one-second measurement iterations.
 
 ifdef::env-site[]
-.Source: Benchmark.java
+.Source: ParseBench.java
 [%collapsible]
 ====
 [source,java]
 ----
-include::attachment$jmh-benchmark/Benchmark.java[]
+include::attachment$jmh-benchmark/ParseBench.java[]
 ----
 ====
 endif::[]
@@ -47,7 +47,7 @@ JVM. For a longer run, override the settings on the command line:
 
 [source,shell]
 ----
-jbang Benchmark.java -wi 5 -i 5 -w 1s -r 1s -f 3
+jbang ParseBench.java -wi 5 -i 5 -w 1s -r 1s -f 3
 ----
 
 == Next

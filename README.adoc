@@ -31,7 +31,7 @@ link:recipes/runnable-reproducer/index.adoc[Show recipe]
 
 == Benchmark a Java snippet
 
-Download one Java file and measure an operation with `jbang Benchmark.java`.
+Download one Java file and measure an operation with `jbang ParseBench.java`.
 
 link:recipes/jmh-benchmark/index.adoc[Show recipe]
 

@@ -41,7 +41,7 @@ documented observation holds. If you add a deliberately failing command, check
 its expected exit code and diagnostic in CI instead of ignoring every failure.
 
 Keep benchmarks short in CI and enable JMH's `-foe true` so failures propagate.
-The JMH smoke command is `jbang Benchmark.java -wi 1 -i 1 -w 100ms -r 100ms -f 1 -foe true`.
+The JMH smoke command is `jbang ParseBench.java -wi 1 -i 1 -w 100ms -r 100ms -f 1 -foe true`.
 Use longer runs for measurements; do not assert performance thresholds on shared runners.
 For recipes needing external services, explain what is tested automatically and
 provide a local check for the remaining steps.

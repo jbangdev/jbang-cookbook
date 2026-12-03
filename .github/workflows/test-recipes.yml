@@ -36,7 +36,7 @@ jobs:
         run: jbang --java ${{ matrix.java }} reproduce.java
       - name: Execute a JMH smoke test
         working-directory: recipes/jmh-benchmark
-        run: jbang --java ${{ matrix.java }} Benchmark.java -wi 1 -i 1 -w 100ms -r 100ms -f 1 -foe true
+        run: jbang --java ${{ matrix.java }} ParseBench.java -wi 1 -i 1 -w 100ms -r 100ms -f 1 -foe true
       - name: Capture an async-profiler flame graph
         working-directory: recipes/async-profiler
         shell: bash
