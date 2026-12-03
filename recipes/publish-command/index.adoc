@@ -5,8 +5,9 @@ They do not need to clone your repository.
 
 == Try it locally
 
-You need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang].
-Save both files in the same directory, keeping these filenames:
+Before publishing anything, see the mechanism work on your own machine.
+You need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang];
+save both files in the same directory, keeping these filenames:
 
 ifdef::env-site[]
 * xref:attachment$publish-command/hello.java[hello.java] is the program.

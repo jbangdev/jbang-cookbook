@@ -4,16 +4,17 @@ Measure parsing a string as an integer with JMH, using a single Java file.
 
 == Try it
 
-You need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang].
-It selects Java 17 or newer and downloads JMH when needed.
+The whole benchmark — harness, settings, and the code under test — fits in one file.
+https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
+selects Java 17 or newer and downloads JMH on first run.
 
 ifdef::env-site[]
-Save xref:attachment$jmh-benchmark/ParseBench.java[ParseBench.java] in any directory.
+Save xref:attachment$jmh-benchmark/ParseBench.java[ParseBench.java] in any directory
 endif::[]
 ifndef::env-site[]
-Save link:ParseBench.java[ParseBench.java] in any directory.
+Save link:ParseBench.java[ParseBench.java] in any directory
 endif::[]
-Open a terminal there and run:
+and run it from a terminal there:
 
 [source,shell]
 ----

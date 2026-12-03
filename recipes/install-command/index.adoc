@@ -4,16 +4,16 @@ Run your Java file from any directory by giving it a command name.
 
 == Try it
 
-You need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang].
-The file asks JBang for Java 17 or newer.
+With https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
+installed, any Java file can become a command. This one asks for Java 17 or newer.
 
 ifdef::env-site[]
-Save xref:attachment$install-command/hello.java[hello.java] somewhere you want to keep it.
+Save xref:attachment$install-command/hello.java[hello.java] somewhere you want to keep it —
 endif::[]
 ifndef::env-site[]
-Save link:hello.java[hello.java] somewhere you want to keep it.
+Save link:hello.java[hello.java] somewhere you want to keep it —
 endif::[]
-Open a terminal in that directory and try the file:
+the installed command will point at that location. Open a terminal there and try the file:
 
 [source,shell]
 ----
@@ -36,8 +36,7 @@ Then, from any directory, run:
 greet Max
 ----
 
-You get the same greeting. Keep `hello.java` in place: the installed command
-refers to that file.
+You get the same greeting.
 
 ifdef::env-site[]
 .Source: hello.java

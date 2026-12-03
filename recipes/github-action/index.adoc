@@ -5,16 +5,18 @@ script on your machine and in GitHub Actions.
 
 == Try it in your project
 
-You need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
-to run the check locally. The script requests Java 17 or newer.
+Start locally, in a real project of yours:
+https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
+runs the check on your machine exactly as the workflow will.
+The script requests Java 17 or newer.
 
 ifdef::env-site[]
-Save xref:attachment$github-action/verify.java[verify.java] in your project's root directory.
+Save xref:attachment$github-action/verify.java[verify.java] in your project's root directory,
 endif::[]
 ifndef::env-site[]
-Save link:verify.java[verify.java] in your project's root directory.
+Save link:verify.java[verify.java] in your project's root directory,
 endif::[]
-Open a terminal there and run:
+then run from a terminal there:
 
 [source,shell]
 ----

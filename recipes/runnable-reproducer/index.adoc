@@ -6,16 +6,16 @@ as the same number but are not equal. That is documented behavior, not a JDK bug
 
 == Try it
 
-You need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang].
-The file asks JBang for Java 17 or newer.
+All you need is https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang];
+the file itself asks for Java 17 or newer.
 
 ifdef::env-site[]
-Save xref:attachment$runnable-reproducer/reproduce.java[reproduce.java] in any directory.
+Save xref:attachment$runnable-reproducer/reproduce.java[reproduce.java] in any directory,
 endif::[]
 ifndef::env-site[]
-Save link:reproduce.java[reproduce.java] in any directory.
+Save link:reproduce.java[reproduce.java] in any directory,
 endif::[]
-Open a terminal there and run:
+open a terminal there, and run:
 
 [source,shell]
 ----

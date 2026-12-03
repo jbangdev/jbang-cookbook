@@ -5,17 +5,18 @@ JBang loads the profiler as an agent, so your application needs no profiler depe
 
 == Try it
 
-You need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
-on Linux or macOS, on a platform supported by async-profiler.
-JBang selects Java 17 or newer and downloads the profiler when needed.
+This works on Linux and macOS, on platforms supported by async-profiler.
+https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
+selects Java 17 or newer and downloads the profiler when needed.
 
 ifdef::env-site[]
-Save xref:attachment$async-profiler/Example.java[Example.java] in any directory.
+Save xref:attachment$async-profiler/Example.java[Example.java] in any directory —
 endif::[]
 ifndef::env-site[]
-Save link:Example.java[Example.java] in any directory.
+Save link:Example.java[Example.java] in any directory —
 endif::[]
-Open a terminal there and run:
+it is a stand-in for the program you actually want to profile. From a terminal
+in that directory, run:
 
 [source,shell]
 ----
