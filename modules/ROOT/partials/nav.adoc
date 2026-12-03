@@ -1,5 +1,6 @@
 * xref:recipes:ROOT:index.adoc[Recipes]
 ** xref:recipes:ROOT:run-maven-cli/index.adoc[Run a Maven Central CLI]
+** xref:recipes:ROOT:http-json/index.adoc[Call an HTTP API]
 ** xref:recipes:ROOT:runnable-reproducer/index.adoc[Share a runnable reproducer]
 ** xref:recipes:ROOT:jmh-benchmark/index.adoc[Benchmark with JMH]
 ** xref:recipes:ROOT:async-profiler/index.adoc[Profile with async-profiler]

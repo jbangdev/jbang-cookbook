@@ -1,0 +1,72 @@
+= Call an HTTP API and parse JSON
+
+Fetch the current weather from a public API and print two fields from the
+JSON response — one Java file, one pinned dependency, no project setup.
+
+== Try it
+
+The script uses the JDK's own `HttpClient` and pins Jackson with a `//DEPS`
+line, so https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
+fetches everything on first run. It asks for Java 17 or newer and needs
+internet access. https://open-meteo.com[Open-Meteo] is free and requires no API key.
+
+ifdef::env-site[]
+Save xref:attachment$http-json/weather.java[weather.java] in any directory,
+endif::[]
+ifndef::env-site[]
+Save link:weather.java[weather.java] in any directory,
+endif::[]
+open a terminal there, and run:
+
+[source,shell]
+----
+jbang weather.java
+----
+
+[source,text]
+----
+Temperature at 48.8567,2.3508: 7.9°C, wind 3.7 km/h
+----
+
+The default coordinates are Paris; the numbers reflect the weather when you run it.
+Pass your own latitude and longitude:
+
+[source,shell]
+----
+jbang weather.java 52.52 13.41
+----
+
+A failed request prints the HTTP status and exits with code 1.
+
+ifdef::env-site[]
+.Source: weather.java
+[%collapsible]
+====
+[source,java]
+----
+include::attachment$http-json/weather.java[]
+----
+====
+endif::[]
+
+== Call your own API
+
+Change the request URI and the `path(...)` calls to match your endpoint's
+response shape. `readTree` gives you a `JsonNode` tree to navigate without
+writing classes; for larger responses, map them onto a Java `record` with
+`ObjectMapper.readValue` instead. Add request headers — for example
+`Authorization` or `Accept` — on the `HttpRequest` builder.
+
+Keep the `//DEPS` version pinned so the script behaves the same on every machine.
+
+== Next
+
+ifdef::env-site[]
+* xref:install-command/index.adoc[Install the script as a command]
+* xref:github-action/index.adoc[Run a script like this in GitHub Actions]
+endif::[]
+ifndef::env-site[]
+* link:../install-command/index.adoc[Install the script as a command]
+* link:../github-action/index.adoc[Run a script like this in GitHub Actions]
+endif::[]
+* https://www.jbang.dev/documentation/jbang/latest/dependencies.html[Declaring dependencies]

@@ -31,6 +31,13 @@ jobs:
           jbang --java ${{ matrix.java }} com.github.lalyos:jfiglet:0.0.9 'Hello JBang!' > banner.txt
           cat banner.txt
           grep -q '[^[:space:]]' banner.txt
+      - name: Call an HTTP API and parse JSON
+        working-directory: recipes/http-json
+        shell: bash
+        run: |
+          output=$(jbang --java ${{ matrix.java }} weather.java 52.52 13.41)
+          echo "$output"
+          grep -q '°C' <<< "$output"
       - name: Run the reproducer
         working-directory: recipes/runnable-reproducer
         run: jbang --java ${{ matrix.java }} reproduce.java

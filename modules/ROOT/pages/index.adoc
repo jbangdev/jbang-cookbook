@@ -6,6 +6,7 @@ You do not need to clone a repository. Each recipe tells you which files to save
 and where to run its commands, and lets you read the source on the page.
 
 * xref:run-maven-cli/index.adoc[Run a Maven Central CLI without installing it]
+* xref:http-json/index.adoc[Call an HTTP API and parse JSON]
 * xref:runnable-reproducer/index.adoc[Share a runnable bug reproducer]
 * xref:jmh-benchmark/index.adoc[Benchmark a Java snippet with JMH]
 * xref:async-profiler/index.adoc[Profile a Java program with async-profiler]

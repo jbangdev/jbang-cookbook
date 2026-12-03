@@ -23,6 +23,13 @@ jbang com.github.lalyos:jfiglet:0.0.9 'Hello JBang!'
 
 link:recipes/run-maven-cli/index.adoc[Show recipe]
 
+== Call an HTTP API and parse JSON
+
+Fetch the current weather and print two fields from the JSON response,
+using one Java file with one pinned dependency.
+
+link:recipes/http-json/index.adoc[Show recipe]
+
 == Share a runnable bug reproducer
 
 Capture a surprising result and verify it in one Java file.
@@ -73,7 +80,7 @@ one task, with a working command and an observable result.
 Feature explanations belong in the
 https://www.jbang.dev/documentation/jbang/latest/index.html[JBang reference documentation].
 
-The link:.github/workflows/test-recipes.yml[CI workflow] exercises all eight recipes
+The link:.github/workflows/test-recipes.yml[CI workflow] exercises all nine recipes
 on Linux: Java checks use Java 17 and 25; a separate job builds and runs the container.
 Catalog publication remains a manual step. Benchmark timings are not pass/fail thresholds.
 
