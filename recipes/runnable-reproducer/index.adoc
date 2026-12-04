@@ -22,7 +22,6 @@ open a terminal there, and run:
 jbang reproduce.java
 ----
 
-[source,text]
 ----
 equals: false
 compareTo: 0

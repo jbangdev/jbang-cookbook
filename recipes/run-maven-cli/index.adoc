@@ -15,7 +15,6 @@ jbang com.github.lalyos:jfiglet:0.0.9 'Hello JBang!'
 
 You get the banner:
 
-[source,text]
 ----
   _   _      _ _             _ ____                    _
  | | | | ___| | | ___       | | __ )  __ _ _ __   __ _| |

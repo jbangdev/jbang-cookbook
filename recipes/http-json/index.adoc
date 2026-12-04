@@ -23,7 +23,6 @@ open a terminal there, and run:
 jbang weather.java
 ----
 
-[source,text]
 ----
 Temperature at 48.8567,2.3508: 7.9°C, wind 3.7 km/h
 ----
