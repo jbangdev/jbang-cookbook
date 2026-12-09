@@ -12,6 +12,7 @@ and where to run its commands, and lets you read the source on the page.
 * xref:async-profiler/index.adoc[Profile a Java program with async-profiler]
 * xref:install-command/index.adoc[Turn a Java file into an installed command]
 * xref:publish-command/index.adoc[Publish a JBang command from GitHub]
+* xref:maven-central-cache/index.adoc[Cache Maven Central on your own machine]
 * xref:docker-image/index.adoc[Build a container directly from Java source]
 * xref:github-action/index.adoc[Use Java as a GitHub Actions scripting language]
 
