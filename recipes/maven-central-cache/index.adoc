@@ -1,0 +1,185 @@
+= Cache Maven Central on your own machine
+
+Run https://reposilite.com[Reposilite] with JBang as a local cache of Maven Central.
+JBang, Maven and Gradle then download each dependency from Maven Central only once,
+and later builds get it from your disk, even with a slow or missing connection.
+
+== Try it
+
+You need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang] 0.144 or newer.
+Create a directory where the cache will keep its files, for example `reposilite` in your home directory.
+
+ifdef::env-site[]
+Save xref:attachment$maven-central-cache/configuration.shared.json[configuration.shared.json] in that directory.
+endif::[]
+ifndef::env-site[]
+Save link:configuration.shared.json[configuration.shared.json] in that directory.
+endif::[]
+It defines one repository, `central`, that fetches from Maven Central and stores what it fetched.
+
+Install Reposilite as a command. JBang uses a Java 21 or newer that you already have,
+or downloads one:
+
+[source,shell]
+----
+jbang app install --java 21+ --name reposilite --repos https://maven.reposilite.com/releases com.reposilite:reposilite:3.6.9:all@fatjar
+----
+
+If JBang's app directory is not already on your `PATH`, run `jbang app setup`
+once and open a new terminal.
+
+Open a terminal in the directory you created and start the cache:
+
+[source,shell]
+----
+reposilite --hostname 127.0.0.1 --port 8765 --shared-configuration configuration.shared.json
+----
+
+Leave it running. In a second terminal, tell JBang to use it for Maven Central:
+
+[source,shell]
+----
+jbang config set repos-mirror central=http://localhost:8765/central
+----
+
+Now run something. `JBANG_REPO` points JBang at an empty local repository here,
+so that it has to download the application even if you ran it before:
+
+[source,shell]
+----
+JBANG_REPO=$PWD/empty-repo jbang com.github.lalyos:jfiglet:0.0.9 'Cached!'
+----
+
+ifdef::env-site[]
+.Source: configuration.shared.json
+[%collapsible]
+====
+[source,json]
+----
+include::attachment$maven-central-cache/configuration.shared.json[]
+----
+====
+endif::[]
+
+== Expected result
+
+JBang prints the banner, and the cache directory now holds the files it downloaded:
+
+----
+repositories/central/com/github/lalyos/jfiglet/0.0.9/jfiglet-0.0.9.jar
+repositories/central/com/github/lalyos/jfiglet/0.0.9/jfiglet-0.0.9.pom
+----
+
+Add `--verbose` before the coordinates to see the line
+`Using mirror jbang-repos-mirror (http://localhost:8765/central) for central`.
+
+Only Maven Central goes through the cache. Other repositories, such as JitPack, work as before.
+While the cache is not running, downloads from Maven Central fail.
+To go back, run `jbang config unset repos-mirror`.
+
+== Use it from Maven and Gradle
+
+ifdef::env-site[]
+For Maven, save xref:attachment$maven-central-cache/settings.xml[settings.xml] as `~/.m2/settings.xml`,
+or copy its `<mirror>` element into the file you already have.
+endif::[]
+ifndef::env-site[]
+For Maven, save link:settings.xml[settings.xml] as `~/.m2/settings.xml`,
+or copy its `<mirror>` element into the file you already have.
+endif::[]
+JBang reads this file too, so with it you do not need the `repos-mirror` setting.
+
+ifdef::env-site[]
+For Gradle, save xref:attachment$maven-central-cache/reposilite.gradle[reposilite.gradle] in `~/.gradle/init.d/`.
+endif::[]
+ifndef::env-site[]
+For Gradle, save link:reposilite.gradle[reposilite.gradle] in `~/.gradle/init.d/`.
+endif::[]
+Gradle has no mirror setting. This init script replaces the Maven Central URL
+in every build with the URL of the cache.
+
+ifdef::env-site[]
+.Source: settings.xml
+[%collapsible]
+====
+[source,xml]
+----
+include::attachment$maven-central-cache/settings.xml[]
+----
+====
+.Source: reposilite.gradle
+[%collapsible]
+====
+[source,groovy]
+----
+include::attachment$maven-central-cache/reposilite.gradle[]
+----
+====
+endif::[]
+
+== Keep it running on macOS
+
+A LaunchAgent starts the cache when you log in and restarts it if it stops.
+Save this as `~/Library/LaunchAgents/com.reposilite.plist`.
+Replace `YOU` with your user name and set `WorkingDirectory` to the directory you created:
+
+[source,xml]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.reposilite</string>
+  <key>ProgramArguments</key><array>
+    <string>/Users/YOU/.jbang/bin/reposilite</string>
+    <string>--shared-configuration</string><string>configuration.shared.json</string>
+    <string>--hostname</string><string>127.0.0.1</string>
+    <string>--port</string><string>8765</string>
+    <string>--no-color</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/YOU/reposilite</string>
+  <key>EnvironmentVariables</key><dict>
+    <key>PATH</key><string>/Users/YOU/.jbang/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>30</integer>
+  <key>StandardOutPath</key><string>/Users/YOU/Library/Logs/reposilite.log</string>
+  <key>StandardErrorPath</key><string>/Users/YOU/Library/Logs/reposilite.log</string>
+</dict></plist>
+----
+
+Stop the cache you started by hand, then load the agent:
+
+[source,shell]
+----
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.reposilite.plist
+----
+
+The `PATH` entry is required: the installed `reposilite` command calls `jbang`,
+and launchd does not read your shell configuration.
+`WorkingDirectory` can be on an external disk, but keep the log file on the internal disk.
+With the log file on an external disk the agent did not start (exit code 78).
+
+To stop and remove the agent, run `launchctl bootout gui/$(id -u)/com.reposilite`.
+
+== Adapt it
+
+* To use another port, change `8765` in the start command and in each client setting.
+* To let other machines use the cache, remove `--hostname 127.0.0.1` and
+  replace `localhost` in the client settings with the name of the machine.
+* To cache one more repository, add it to `configuration.shared.json` with another `id`
+  and add a mirror for that `id`, for example `jbang config set repos-mirror.jitpack jitpack=http://localhost:8765/jitpack`.
+* To update Reposilite, run the install command again with the new version and `--force`.
+
+== Next
+
+ifdef::env-site[]
+* xref:run-maven-cli/index.adoc[Run a Maven Central CLI without installing it]
+* xref:install-command/index.adoc[Turn a Java file into an installed command]
+endif::[]
+ifndef::env-site[]
+* link:../run-maven-cli/index.adoc[Run a Maven Central CLI without installing it]
+* link:../install-command/index.adoc[Turn a Java file into an installed command]
+endif::[]
+* https://www.jbang.dev/documentation/jbang/latest/configuration.html[JBang mirror and repository configuration]
+* https://reposilite.com/guide/mirrors[Reposilite mirror settings]

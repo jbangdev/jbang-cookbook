@@ -60,6 +60,12 @@ Share a Java file through a catalog so others can run `jbang hello@YOUR_ACCOUNT`
 
 link:recipes/publish-command/index.adoc[Show recipe]
 
+== Cache Maven Central on your own machine
+
+Run Reposilite with JBang as a local cache, and point JBang, Maven and Gradle at it.
+
+link:recipes/maven-central-cache/index.adoc[Show recipe]
+
 == Build a container from Java source
 
 Build with JBang and run the exported application in a Java runtime image.
@@ -80,8 +86,9 @@ one task, with a working command and an observable result.
 Feature explanations belong in the
 https://www.jbang.dev/documentation/jbang/latest/index.html[JBang reference documentation].
 
-The link:.github/workflows/test-recipes.yml[CI workflow] exercises all nine recipes
-on Linux: Java checks use Java 17 and 25; a separate job builds and runs the container.
+The link:.github/workflows/test-recipes.yml[CI workflow] exercises all ten recipes
+on Linux: Java checks use Java 17 and 25; separate jobs build and run the container
+and resolve dependencies through the Maven Central cache.
 Catalog publication remains a manual step. Benchmark timings are not pass/fail thresholds.
 
 == Website integration

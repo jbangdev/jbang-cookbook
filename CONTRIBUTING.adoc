@@ -33,6 +33,8 @@ The workflow checks CLI output, the reproducer's observation, catalog discovery,
 and a profiler report containing application frames. It also installs and removes
 a command in a temporary `JBANG_DIR`, tests the verifier's failure cases, and
 builds and runs the container with networking disabled at runtime.
+A separate job starts the Maven Central cache and resolves a dependency through it
+with JBang, Maven and Gradle; the macOS LaunchAgent remains a manual step.
 Publishing a catalog to GitHub remains a manual step.
 
 A reproducer may demonstrate undesirable behavior, but its automated check must
