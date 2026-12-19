@@ -1,0 +1,19 @@
+// Gradle init script: send Maven Central requests to the local Reposilite cache.
+def mirror = 'http://localhost:8765/central'
+def central = ~/https?:\/\/(repo\.maven\.apache\.org|repo1\.maven\.org)\/maven2\/?/
+def useMirror = { RepositoryHandler repos ->
+    repos.withType(MavenArtifactRepository).configureEach { MavenArtifactRepository repo ->
+        if (repo.url.toString() ==~ central) {
+            repo.url = uri(mirror)
+            repo.allowInsecureProtocol = true
+        }
+    }
+}
+beforeSettings { settings ->
+    useMirror(settings.pluginManagement.repositories)
+    useMirror(settings.dependencyResolutionManagement.repositories)
+}
+allprojects { project ->
+    useMirror(project.buildscript.repositories)
+    useMirror(project.repositories)
+}

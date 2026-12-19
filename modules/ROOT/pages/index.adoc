@@ -1,22 +1,49 @@
 = JBang Recipes
 
-Small, runnable solutions to real-world Java tasks using JBang.
-Pick a task, save the linked example files, and run the command.
-You do not need to clone a repository. Each recipe tells you which files to save
-and where to run its commands, and lets you read the source on the page.
+Want to try something without cloning this repository?
+https://www.jbang.dev/documentation/jbang/latest/installation.html[Install JBang]
+and run this from any directory:
 
-* xref:run-maven-cli/index.adoc[Run a Maven Central CLI without installing it]
-* xref:http-json/index.adoc[Call an HTTP API and parse JSON]
-* xref:runnable-reproducer/index.adoc[Share a runnable bug reproducer]
-* xref:jmh-benchmark/index.adoc[Benchmark a Java snippet with JMH]
-* xref:async-profiler/index.adoc[Profile a Java program with async-profiler]
-* xref:install-command/index.adoc[Turn a Java file into an installed command]
-* xref:publish-command/index.adoc[Publish a JBang command from GitHub]
-* xref:docker-image/index.adoc[Build a container directly from Java source]
-* xref:github-action/index.adoc[Use Java as a GitHub Actions scripting language]
+[source,shell]
+----
+jbang com.github.lalyos:jfiglet:0.0.9 'Hello JBang!'
+----
 
-Most recipes need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang].
-It selects and downloads Java when needed. The container recipe only needs Docker.
+That's JFiglet printing your message in ASCII art. Change the message and
+run it again. JBang already has the JAR cached.
+
+For the other recipes, save the files linked on the page you pick.
+JBang downloads a suitable JDK if you need one. The container recipe
+only needs Docker.
+
+== Run something
+
+* xref:run-maven-cli/index.adoc[Print a banner with JFiglet or decompile a class with CFR]
+  Both run straight from Maven Central.
+* xref:http-json/index.adoc[Is it windier in Paris or Berlin?]
+  Read two fields from a weather API with Jackson.
+* xref:maven-central-cache/index.adoc[Stop downloading the same JAR from Maven Central]
+  Share a local Reposilite cache across Maven, Gradle and JBang.
+
+== Figure out what happened
+
+* xref:runnable-reproducer/index.adoc[Why can’t my `HashSet` find `1.00`?]
+  Turn a surprising `BigDecimal` result into a runnable bug report.
+* xref:jmh-benchmark/index.adoc[Does `Integer.parseInt` care how many digits you give it?]
+  Compare two inputs with JMH.
+* xref:async-profiler/index.adoc[Where did those five seconds go?]
+  Read an async-profiler flame graph for a program that counts primes.
+
+== Put a script to work
+
+* xref:install-command/index.adoc[Turn `jbang hello.java Max` into `greet Max`]
+  Edit the script without reinstalling the command.
+* xref:publish-command/index.adoc[Give a colleague one command to run]
+  Publish a JBang catalog on GitHub.
+* xref:docker-image/index.adoc[Build a container from a Java file]
+  Use JBang at build time and ship just the JAR and a Java runtime.
+* xref:github-action/index.adoc[Debug a GitHub Actions check before you push]
+  Run the same Java file locally and in CI.
 
 For detailed feature explanations, see the
 https://www.jbang.dev/documentation/jbang/latest/index.html[JBang reference documentation].

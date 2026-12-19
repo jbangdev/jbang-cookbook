@@ -10,7 +10,7 @@ ext:
         files: '**/index.adoc'
         into: modules/ROOT/pages
       - dir: recipes
-        files: ['**/*.java', '**/jbang-catalog.json', '**/workflow.yml']
+        files: ['**/*.java', '**/jbang-catalog.json', '**/workflow.yml', '**/configuration.shared.json', '**/settings.xml', '**/*.gradle']
         into: modules/ROOT/attachments
       - dir: recipes
         files: '**/Dockerfile'

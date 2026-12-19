@@ -1,8 +1,10 @@
 = Share a runnable bug reproducer
 
-Give someone one Java file that demonstrates a problem and checks the result.
-This example shows why `BigDecimal("1.0")` and `BigDecimal("1.00")` compare
-as the same number but are not equal. That is documented behavior, not a JDK bug.
+You put `new BigDecimal("1.0")` in a `HashSet`. Why can't you find it
+with `contains(new BigDecimal("1.00"))`?
+
+Before filing a bug, take the set out of the picture. Here's a single file
+that checks what the two numbers themselves have to say about equality.
 
 == Try it
 
@@ -28,9 +30,13 @@ compareTo: 0
 Reproduced: same numeric value, different scale.
 ----
 
-`equals` considers scale; `compareTo` compares numeric value.
-The program exits successfully when this observation holds and throws an
-exception if it changes.
+Both numbers have the same value, so `compareTo` returns zero. But one has
+one decimal place and the other has two. `equals` cares about that difference
+in scale, and so does `HashSet`. That's documented behavior.
+
+The script exits successfully when it reproduces the surprise. Change
+`"1.00"` to `"1.0"` and run it again. Now it throws an exception:
+you've made the two values equal and the reproducer no longer reproduces.
 
 ifdef::env-site[]
 .Source: reproduce.java

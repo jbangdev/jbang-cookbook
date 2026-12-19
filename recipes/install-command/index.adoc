@@ -1,19 +1,20 @@
 = Turn a Java file into an installed command
 
-Run your Java file from any directory by giving it a command name.
+Yesterday it was a one-off script. Today you're typing the full path to it
+for the fifth time. Give it a name and let your shell find it.
 
 == Try it
 
-With https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
-installed, any Java file can become a command. This one asks for Java 17 or newer.
+You'll need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang].
+The example asks for Java 17 or newer.
 
 ifdef::env-site[]
-Save xref:attachment$install-command/hello.java[hello.java] somewhere you want to keep it —
+Save xref:attachment$install-command/hello.java[hello.java] somewhere you want to keep it.
 endif::[]
 ifndef::env-site[]
-Save link:hello.java[hello.java] somewhere you want to keep it —
+Save link:hello.java[hello.java] somewhere you want to keep it.
 endif::[]
-the installed command will point at that location. Open a terminal there and try the file:
+Open a terminal there and try the file:
 
 [source,shell]
 ----
@@ -36,7 +37,9 @@ Then, from any directory, run:
 greet Max
 ----
 
-You get the same greeting.
+You get the same greeting. Now change `Hello` to `Hi` in the Java file,
+save it and run `greet Max` again. You didn't have to reinstall anything.
+That's also why you need to keep the file around: the command points to it.
 
 ifdef::env-site[]
 .Source: hello.java

@@ -1,0 +1,9 @@
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">
+  <mirrors>
+    <mirror>
+      <id>reposilite</id>
+      <mirrorOf>central</mirrorOf>
+      <url>http://localhost:8765/central</url>
+    </mirror>
+  </mirrors>
+</settings>

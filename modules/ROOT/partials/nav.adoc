@@ -6,5 +6,6 @@
 ** xref:recipes:ROOT:async-profiler/index.adoc[Profile with async-profiler]
 ** xref:recipes:ROOT:install-command/index.adoc[Install a command]
 ** xref:recipes:ROOT:publish-command/index.adoc[Publish a command]
+** xref:recipes:ROOT:maven-central-cache/index.adoc[Cache Maven Central]
 ** xref:recipes:ROOT:docker-image/index.adoc[Build a container]
 ** xref:recipes:ROOT:github-action/index.adoc[Use Java in GitHub Actions]

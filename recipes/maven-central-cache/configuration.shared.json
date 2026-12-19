@@ -1,0 +1,17 @@
+{
+  "maven": {
+    "repositories": [
+      {
+        "id": "central",
+        "visibility": "PUBLIC",
+        "proxied": [
+          {
+            "reference": "https://repo.maven.apache.org/maven2",
+            "store": true,
+            "allowedExtensions": []
+          }
+        ]
+      }
+    ]
+  }
+}

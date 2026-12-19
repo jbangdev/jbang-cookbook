@@ -1,14 +1,10 @@
 = Call an HTTP API and parse JSON
 
-Fetch the current weather from a public API and print two fields from the
-JSON response — one Java file, one pinned dependency, no project setup.
+Is it windier in Paris or Berlin? Ask https://open-meteo.com[Open-Meteo].
+You don't need an API key, just an internet connection and
+https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang].
 
-== Try it
-
-The script uses the JDK's own `HttpClient` and pins Jackson with a `//DEPS`
-line, so https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
-fetches everything on first run. It asks for Java 17 or newer and needs
-internet access. https://open-meteo.com[Open-Meteo] is free and requires no API key.
+== Check the weather in Paris
 
 ifdef::env-site[]
 Save xref:attachment$http-json/weather.java[weather.java] in any directory,
@@ -27,15 +23,16 @@ jbang weather.java
 Temperature at 48.8567,2.3508: 7.9°C, wind 3.7 km/h
 ----
 
-The default coordinates are Paris; the numbers reflect the weather when you run it.
-Pass your own latitude and longitude:
+Your numbers will vary. Leave out the coordinates and you get Paris.
+For Berlin, pass the latitude first, then the longitude:
 
 [source,shell]
 ----
 jbang weather.java 52.52 13.41
 ----
 
-A failed request prints the HTTP status and exits with code 1.
+Compare the wind speeds, then try the coordinates of your own town.
+If the server returns a status other than 200, the script prints the status and exits with code 1.
 
 ifdef::env-site[]
 .Source: weather.java
@@ -50,13 +47,17 @@ endif::[]
 
 == Call your own API
 
-Change the request URI and the `path(...)` calls to match your endpoint's
-response shape. `readTree` gives you a `JsonNode` tree to navigate without
-writing classes; for larger responses, map them onto a Java `record` with
-`ObjectMapper.readValue` instead. Add request headers — for example
-`Authorization` or `Accept` — on the `HttpRequest` builder.
+The JDK supplies `HttpClient`. The two lines at the top of `weather.java`
+tell JBang to use Java 17 or newer and fetch a specific version of Jackson.
 
-Keep the `//DEPS` version pinned so the script behaves the same on every machine.
+Look at `readTree(response.body()).path("current_weather")`. That last call
+takes you inside the `current_weather` object, where `temperature` and
+`windspeed` live. If your API returns those fields at the top level, drop
+that first `path` call when you change the URL.
+
+Getting a blank value instead of an error? Jackson's `path` returns a missing
+node for an unknown field, and `asText()` turns it into an empty string.
+Print `response.body()` to check the field names and nesting.
 
 == Next
 
