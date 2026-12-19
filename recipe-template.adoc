@@ -1,6 +1,7 @@
 = <Accomplish one concrete task>
 
-<One sentence describing the problem and the useful result.>
+<Start with a question or a situation the reader will recognize.
+For example: Why does Gradle download a JAR Maven just downloaded?>
 
 == Try it
 
@@ -24,7 +25,8 @@ jbang <example>.java
 
 == Adapt it
 
-<Describe the one or two changes a reader will probably need.>
+<Give the reader one thing to change and say what to look for when they
+run it again. Then show how to apply the trick to their own code.>
 
 <Optionally include the actual source in a collapsible block so website readers
 can inspect it without leaving the page. Never maintain a pasted copy.>

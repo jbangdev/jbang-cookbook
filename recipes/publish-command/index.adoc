@@ -1,13 +1,14 @@
 = Publish a JBang command from GitHub
 
-Let others run your Java file with `jbang hello@YOUR_ACCOUNT Max`.
-They do not need to clone your repository.
+What do you send a colleague who wants to try your script?
+If they have JBang, one line will do: `jbang hello@YOUR_ACCOUNT Max`.
+They don't need to clone anything.
 
 == Try it locally
 
-Before publishing anything, see the mechanism work on your own machine.
-You need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang];
-save both files in the same directory, keeping these filenames:
+The part before `@` is the command name. A catalog tells
+https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
+what to run when it sees that name. Save these two files side by side:
 
 ifdef::env-site[]
 * xref:attachment$publish-command/hello.java[hello.java] is the program.
@@ -61,7 +62,9 @@ jbang hello@YOUR_ACCOUNT Max
 Share that command. Anyone with JBang can run it and get the same greeting.
 JBang may ask whether to trust the repository on the first run.
 
-If you use a different repository name, the command is
+Why did the repository name disappear? When you give JBang just an account
+name, it looks for a repository called `jbang-catalog`. You can keep the
+catalog in an existing repository instead. Just include its name:
 `jbang hello@YOUR_ACCOUNT/YOUR_REPO Max`.
 
 == Publish your own tool

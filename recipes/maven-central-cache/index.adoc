@@ -1,8 +1,9 @@
 = Cache Maven Central on your own machine
 
-Run https://reposilite.com[Reposilite] with JBang as a local cache of Maven Central.
-JBang, Maven and Gradle then download each dependency from Maven Central only once,
-and later builds get it from your disk, even with a slow or missing connection.
+Ever watched Gradle download a JAR you just saw Maven download?
+Each has its own local cache. Put https://reposilite.com[Reposilite] between
+your builds and Maven Central and the second download only has to travel
+as far as `localhost`.
 
 == Try it
 
@@ -35,15 +36,17 @@ Open a terminal in the directory you created and start the cache:
 reposilite --hostname 127.0.0.1 --port 8765 --shared-configuration configuration.shared.json
 ----
 
-Leave it running. In a second terminal, tell JBang to use it for Maven Central:
+Leave it running. In a second terminal, tell JBang to use it for Maven Central.
+This setting persists after you close the terminal. If you already have a
+`repos-mirror` value, note it first so you can restore it later.
 
 [source,shell]
 ----
 jbang config set repos-mirror central=http://localhost:8765/central
 ----
 
-Now run something. `JBANG_REPO` points JBang at an empty local repository here,
-so that it has to download the application even if you ran it before:
+Try JFiglet. Pick a fresh directory name for `JBANG_REPO` so JBang can't
+just use a copy it already has:
 
 [source,shell]
 ----
@@ -61,7 +64,7 @@ include::attachment$maven-central-cache/configuration.shared.json[]
 ====
 endif::[]
 
-== Expected result
+== Did the request go through Reposilite?
 
 JBang prints the banner, and the cache directory now holds the files it downloaded:
 
@@ -75,7 +78,7 @@ Add `--verbose` before the coordinates to see the line
 
 Only Maven Central goes through the cache. Other repositories, such as JitPack, work as before.
 While the cache is not running, downloads from Maven Central fail.
-To go back, run `jbang config unset repos-mirror`.
+To go back, run `jbang config unset repos-mirror` or restore your previous value.
 
 == Use it from Maven and Gradle
 
@@ -160,13 +163,14 @@ and launchd does not read your shell configuration.
 `WorkingDirectory` can be on an external disk, but keep the log file on the internal disk.
 With the log file on an external disk the agent did not start (exit code 78).
 
-To stop and remove the agent, run `launchctl bootout gui/$(id -u)/com.reposilite`.
+To stop the agent, run `launchctl bootout gui/$(id -u)/com.reposilite`.
+Remove the plist too if you don’t want it to start at your next login.
 
 == Adapt it
 
 * To use another port, change `8765` in the start command and in each client setting.
-* To let other machines use the cache, remove `--hostname 127.0.0.1` and
-  replace `localhost` in the client settings with the name of the machine.
+* Keep the cache on `127.0.0.1` for local use. The example repository is public
+  and the clients use plain HTTP.
 * To cache one more repository, add it to `configuration.shared.json` with another `id`
   and add a mirror for that `id`, for example `jbang config set repos-mirror.jitpack jitpack=http://localhost:8765/jitpack`.
 * To update Reposilite, run the install command again with the new version and `--force`.
