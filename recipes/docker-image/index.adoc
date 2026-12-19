@@ -1,7 +1,7 @@
 = Build a container directly from Java source
 
-Build a runnable image from a Java file and a Dockerfile.
-You need Docker running; JBang runs inside the build, so you do not need it installed locally.
+You have a Java file. The person who wants to run it has Docker, but no JDK.
+Use Docker for the build too. You only need Docker running on your machine.
 
 == Get the files
 
@@ -31,9 +31,16 @@ docker run --rm hello
 docker run --rm hello Max
 ----
 
-The first run prints `Hello container!`; the second prints `Hello Max!`.
-The build downloads its base images and JDK. The finished image needs no network
-access: it contains the JAR and a Java 17 runtime, and runs as a non-root user.
+The first run prints `Hello container!`. The second prints `Hello Max!`.
+Notice where `Max` goes: after the image name, just where you'd put an argument
+to a command. Docker appends it to the `ENTRYPOINT`, so Java sees it as `args[0]`.
+
+== What ends up in the image?
+
+Look at the two `FROM` lines. The first stage uses JBang to build `app.jar`.
+The second starts over with a Java 17 runtime and copies just that JAR from
+the build. There's no JBang in the final image. The example runs as a non-root
+user and doesn't need a network connection at runtime.
 
 ifdef::env-site[]
 .Source: app.java
@@ -48,7 +55,8 @@ endif::[]
 
 == Package your own code
 
-Replace `app.java` with your application. JBang's `export fatjar` includes its
+Replace the contents of `app.java`, or update both references to the filename
+in the Dockerfile if you rename it. JBang's `export fatjar` includes its
 declared dependencies. Keep the build's Java version compatible with the runtime
 image's version. For immutable base images, replace their version tags with digests.
 

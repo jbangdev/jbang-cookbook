@@ -1,14 +1,12 @@
 = Use Java as a GitHub Actions scripting language
 
-Check that required project files exist and are nonempty, using the same Java
-script on your machine and in GitHub Actions.
+You shouldn't have to push a commit just to find out if your CI check works.
+Here we'll make a build fail if a required file is missing or empty.
 
 == Try it in your project
 
-Start locally, in a real project of yours:
-https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
-runs the check on your machine exactly as the workflow will.
-The script requests Java 17 or newer.
+You'll need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
+locally. The script asks for Java 17 or newer.
 
 ifdef::env-site[]
 Save xref:attachment$github-action/verify.java[verify.java] in your project's root directory,
@@ -23,10 +21,13 @@ then run from a terminal there:
 jbang verify.java README.md
 ----
 
-Use your project's README filename if it differs from `README.md`.
-You get `OK: README.md` when the file exists and is nonempty. To check more files,
-add their names after it. A missing or empty file produces a diagnostic and exit
-code 1, which fails a workflow step.
+If your project uses `README.adoc`, use that name instead. You should see
+`OK:` followed by the filename.
+
+Now add the name of a file you know doesn't exist as a second argument.
+You'll still see the first file pass, followed by `Missing or empty file:`
+and the second filename. The script checks every file before it exits with
+code 1. That's what turns the GitHub Actions step red.
 
 ifdef::env-site[]
 .Source: verify.java

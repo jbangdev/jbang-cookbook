@@ -1,82 +1,49 @@
 = JBang Cookbook
 
-Small, runnable solutions to real-world Java tasks using https://www.jbang.dev[JBang].
-Start with a task, copy a command, and check the result.
-Each recipe provides its source files and short commands you can run on their own.
-
-== Before you start
-
+Want to try something without cloning this repository?
 https://www.jbang.dev/documentation/jbang/latest/installation.html[Install JBang]
-JBang can download a suitable JDK when needed.
-The first run needs internet access to download dependencies.
-Follow a recipe's file links and save its example in a directory of your choice.
-You do not need to clone the cookbook.
-
-== Run a Java CLI without installing it
-
-Print a banner using an application from Maven Central:
+and run this from any directory:
 
 [source,shell]
 ----
 jbang com.github.lalyos:jfiglet:0.0.9 'Hello JBang!'
 ----
 
-link:recipes/run-maven-cli/index.adoc[Show recipe]
+That's JFiglet printing your message in ASCII art. Change the message and
+run it again. JBang already has the JAR cached.
 
-== Call an HTTP API and parse JSON
+For the other recipes, save the files linked on the page you pick.
+JBang downloads a suitable JDK if you need one. The container recipe
+only needs Docker.
 
-Fetch the current weather and print two fields from the JSON response,
-using one Java file with one pinned dependency.
+== Run something
 
-link:recipes/http-json/index.adoc[Show recipe]
+* link:recipes/run-maven-cli/index.adoc[Print a banner with JFiglet or decompile a class with CFR]
+  Both run straight from Maven Central.
+* link:recipes/http-json/index.adoc[Is it windier in Paris or Berlin?]
+  Read two fields from a weather API with Jackson.
+* link:recipes/maven-central-cache/index.adoc[Stop downloading the same JAR from Maven Central]
+  Share a local Reposilite cache across Maven, Gradle and JBang.
 
-== Share a runnable bug reproducer
+== Figure out what happened
 
-Capture a surprising result and verify it in one Java file.
+* link:recipes/runnable-reproducer/index.adoc[Why can’t my `HashSet` find `1.00`?]
+  Turn a surprising `BigDecimal` result into a runnable bug report.
+* link:recipes/jmh-benchmark/index.adoc[Does `Integer.parseInt` care how many digits you give it?]
+  Compare two inputs with JMH.
+* link:recipes/async-profiler/index.adoc[Where did those five seconds go?]
+  Read an async-profiler flame graph for a program that counts primes.
 
-link:recipes/runnable-reproducer/index.adoc[Show recipe]
+== Put a script to work
 
-== Benchmark a Java snippet
-
-Download one Java file and measure an operation with `jbang ParseBench.java`.
-
-link:recipes/jmh-benchmark/index.adoc[Show recipe]
-
-== Profile a Java program
-
-Capture an async-profiler flame graph without adding profiling code to your application.
-
-link:recipes/async-profiler/index.adoc[Show recipe]
-
-== Turn a Java file into an installed command
-
-Run a script from any directory using a command name of your choice.
-
-link:recipes/install-command/index.adoc[Show recipe]
-
-== Publish a command from GitHub
-
-Share a Java file through a catalog so others can run `jbang hello@YOUR_ACCOUNT`.
-
-link:recipes/publish-command/index.adoc[Show recipe]
-
-== Cache Maven Central on your own machine
-
-Run Reposilite with JBang as a local cache, and point JBang, Maven and Gradle at it.
-
-link:recipes/maven-central-cache/index.adoc[Show recipe]
-
-== Build a container from Java source
-
-Build with JBang and run the exported application in a Java runtime image.
-
-link:recipes/docker-image/index.adoc[Show recipe]
-
-== Use Java in GitHub Actions
-
-Check required repository files with a Java script you can also run locally.
-
-link:recipes/github-action/index.adoc[Show recipe]
+* link:recipes/install-command/index.adoc[Turn `jbang hello.java Max` into `greet Max`]
+  Edit the script without reinstalling the command.
+* link:recipes/publish-command/index.adoc[Give a colleague one command to run]
+  Publish a JBang catalog on GitHub.
+* link:recipes/docker-image/index.adoc[Build a container from a Java file]
+  Use JBang at build time and ship just the JAR and a Java runtime.
+* link:recipes/github-action/index.adoc[Debug a GitHub Actions check before you push]
+  Run the same Java file locally and in CI.
 
 == Add a recipe
 

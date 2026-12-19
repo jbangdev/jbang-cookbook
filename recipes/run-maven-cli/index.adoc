@@ -1,12 +1,12 @@
 = Run a Maven Central CLI without installing it
 
-Print an ASCII-art banner with JFiglet. You only need
-https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang];
-there are no example files to download.
+You found a tool on Maven Central. Do you need to download the JAR, find
+its dependencies and put them all on the classpath?
 
-== Try it
+== Try it with JFiglet
 
-Run this from any directory:
+With https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
+installed, run this from any directory. You don't need any files:
 
 [source,shell]
 ----
@@ -29,17 +29,23 @@ its dependencies; JBang caches them for later runs.
 
 == Use another application
 
-Replace the quoted text with your message. To run another application, use its
-`groupId:artifactId:version` coordinates and put its arguments after them.
-The same pattern runs real tools. Decompile a class file with the
-https://www.benf.org/other/cfr/[CFR decompiler]:
+Everything after `com.github.lalyos:jfiglet:0.0.9` goes to JFiglet.
+Try changing the message. The quotes keep it together as one argument.
+
+Now suppose you've got a `.class` file but can't find the source.
+Use the same `groupId:artifactId:version` syntax to run the
+https://www.benf.org/other/cfr/[CFR decompiler].
+Replace `SomeClass.class` with the path to your class file:
 
 [source,shell]
 ----
 jbang org.benf:cfr:0.152 SomeClass.class
 ----
 
-Choose an executable application; a library may have no main class.
+CFR prints its best guess at the Java source. Don't expect your comments back.
+
+When trying other coordinates, check that the artifact has a main class.
+A library may have none.
 If needed, put `--main fully.qualified.Main` before the coordinates.
 
 == Next
