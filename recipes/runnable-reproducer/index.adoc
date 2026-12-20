@@ -72,17 +72,61 @@ endif::[]
 and change `"1.00"` to `"1.0"`. Run `jbang reproduce.java` again. Now it throws an exception:
 you've made the two values equal and the reproducer no longer reproduces.
 
-== Share your own case
+== Publish your reproducer as a Gist
 
-Replace the values and check with the smallest case that demonstrates your issue.
-Add pinned `//DEPS group:artifact:version` lines if it needs a library.
-Publish the file as a public Gist or commit it to a repository. Copy a
-permalink to the raw file so a later edit won't change the bug report.
-Put `jbang` followed by that URL in the issue, along with the expected and
-actual output and the Java and JBang versions you used.
+Now replace the `BigDecimal` example with the smallest case that shows your
+bug. If it needs a library, pin the version with `//DEPS group:artifact:version`.
+Run `jbang reproduce.java` locally and check that it still shows the problem.
 
-If the code can't be public, share the file privately and have the recipient
-run `jbang reproduce.java` in the directory where they saved it.
+The next command publishes `reproduce.java` *publicly*. Remove credentials
+and private data first. If you can't share the code publicly, send the file
+privately with the command `jbang reproduce.java` instead.
+
+Sign in to the https://cli.github.com[GitHub CLI] with `gh auth login` if
+needed. From the directory containing `reproduce.java`, run:
+
+[source,shell]
+----
+gist=$(gh gist create --public reproduce.java)
+echo "$gist"
+jbang "$gist"
+----
+
+JBang can run the Gist URL directly. Try it from another directory too.
+That catches cases where the script only works because a file happens to be
+in your project directory.
+
+== Open a GitHub issue with the command already filled in
+
+Use the Gist link for people who want to read the code. For the command,
+ask GitHub for the raw URL of this revision. That way, if you edit the Gist
+later, the maintainer can still run the version you reported.
+
+In the same terminal, replace `OWNER/REPO` with the project you're reporting
+the bug against:
+
+[source,shell]
+----
+raw=$(gh api "gists/${gist##*/}" --jq '.files["reproduce.java"].raw_url')
+jbang "$raw"
+
+gh issue create --repo OWNER/REPO --web --body "Reproducer: $gist
+
+To reproduce, run:
+
+    jbang $raw
+
+Expected: ...
+
+Actual: ...
+
+Java: ...
+JBang: $(jbang version)"
+----
+
+`--web` opens the issue form for review. Give it a title, fill in what you
+expected, paste the actual output and note which JDK ran the script. Submit
+once you've checked the links and removed any sensitive details.
 
 == Next
 
