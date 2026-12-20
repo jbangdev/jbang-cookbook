@@ -26,24 +26,32 @@ ifndef::env-site[]
 link:hello.java[Read hello.java]
 endif::[]
 
+.Run directly from the URL
 [source,shell,subs="+attributes"]
 ----
 jbang {cookbook-url}/install-command/hello.java Max
+----
+
+.Or download a copy to edit (replaces `hello.java` if it exists)
+[source,shell,subs="+attributes"]
+----
+curl -fsSLO {cookbook-url}/install-command/hello.java
+jbang hello.java Max
 ----
 
 It prints `Hello Max!`.
 
 == Install an editable copy
 
-Save
+If you ran the URL directly, save
 ifdef::env-site[]
 xref:attachment$install-command/hello.java[hello.java]
 endif::[]
 ifndef::env-site[]
 link:hello.java[hello.java]
 endif::[]
-somewhere you want to keep it. Open a terminal there and install that
-local file as `greet`:
+somewhere you want to keep it. From the directory containing the file,
+install it as `greet`:
 
 [source,shell]
 ----

@@ -37,9 +37,17 @@ Run this in a directory where you can write `profile.html`. You'll need a
 Linux or macOS platform supported by async-profiler. JBang downloads
 the agent and selects Java 17 or newer.
 
+.Run directly from the URL
 [source,shell,subs="+attributes"]
 ----
 jbang --javaagent=me.bechberger:ap-loader-all:4.4-13=start,event=wall,file=profile.html {cookbook-url}/async-profiler/Example.java
+----
+
+.Or download a copy to edit (replaces `Example.java` if it exists)
+[source,shell,subs="+attributes"]
+----
+curl -fsSLO {cookbook-url}/async-profiler/Example.java
+jbang --javaagent=me.bechberger:ap-loader-all:4.4-13=start,event=wall,file=profile.html Example.java
 ----
 
 When the program prints its checksum and exits, open `profile.html` in your browser.
@@ -64,7 +72,7 @@ wall-clock time, even a JVM thread that's asleep can have a wide frame.
 
 == Profile your own program
 
-Replace the URL with the path to your own program. To experiment with
+Replace the URL or `Example.java` with the path to your own program. To experiment with
 the loop instead, save
 ifdef::env-site[]
 xref:attachment$async-profiler/Example.java[Example.java]

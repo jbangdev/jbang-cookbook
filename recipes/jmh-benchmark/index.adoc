@@ -34,11 +34,19 @@ ifndef::env-site[]
 link:ParseBench.java[Read ParseBench.java]
 endif::[]
 
-Run this from any directory. JBang selects Java 17 or newer and downloads JMH:
+JBang selects Java 17 or newer and downloads JMH on the first run.
 
+.Run directly from the URL
 [source,shell,subs="+attributes"]
 ----
 jbang {cookbook-url}/jmh-benchmark/ParseBench.java
+----
+
+.Or download a copy to edit (replaces `ParseBench.java` if it exists)
+[source,shell,subs="+attributes"]
+----
+curl -fsSLO {cookbook-url}/jmh-benchmark/ParseBench.java
+jbang ParseBench.java
 ----
 
 After roughly 12 seconds of warmup and measurement, plus startup time, JMH
@@ -49,11 +57,11 @@ warmup iterations and three one-second measurement iterations.
 == Does the number of digits matter?
 
 The field named `text` has a default value of `"123456"` in its `@Param` annotation.
-Override it on the command line:
+Add `-p text=7,123456` after the filename or URL. With a local copy:
 
-[source,shell,subs="+attributes"]
+[source,shell]
 ----
-jbang {cookbook-url}/jmh-benchmark/ParseBench.java -p text=7,123456
+jbang ParseBench.java -p text=7,123456
 ----
 
 Look for two rows in the final table, one for each value of `(text)`.
@@ -62,7 +70,7 @@ If the error ranges overlap, try a longer run before declaring a winner.
 
 == Measure your own code
 
-Save
+Open your local copy of
 ifdef::env-site[]
 xref:attachment$jmh-benchmark/ParseBench.java[ParseBench.java]
 endif::[]
