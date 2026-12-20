@@ -1,26 +1,53 @@
 = Share a runnable bug reproducer
 
-You put `new BigDecimal("1.0")` in a `HashSet`. Why can't you find it
-with `contains(new BigDecimal("1.00"))`?
+:cookbook-url: https://raw.githubusercontent.com/jbangdev/jbang-cookbook/main/recipes
+ifdef::env-site[]
+include::partial$run-url.adoc[]
+endif::[]
 
-Before filing a bug, take the set out of the picture. Here's a single file
-that checks what the two numbers themselves have to say about equality.
+Give the person reading your bug report a command they can paste into a terminal.
+With https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang],
+one Java file can specify the JDK, pull in the exact library version you used
+and check whether the problem still happens. Nobody has to recreate your project.
 
-== Try it
+== What goes in the file?
 
-All you need is https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang];
-the file itself asks for Java 17 or newer.
+Suppose a `HashSet` contains `new BigDecimal("1.0")` but can't find
+`new BigDecimal("1.00")`. Can we reproduce the surprise without the set?
+Here's the comparison at the heart of the example:
 
 ifdef::env-site[]
-Save xref:attachment$runnable-reproducer/reproduce.java[reproduce.java] in any directory,
+[source,java]
+----
+include::attachment$runnable-reproducer/reproduce.java[lines="6..9",indent=0]
+----
+
+.Full source: reproduce.java
+[%collapsible]
+====
+[source,java]
+----
+include::attachment$runnable-reproducer/reproduce.java[]
+----
+====
 endif::[]
 ifndef::env-site[]
-Save link:reproduce.java[reproduce.java] in any directory,
+link:reproduce.java[Read reproduce.java]
 endif::[]
-open a terminal there, and run:
 
-[source,shell]
+The file asks for Java 25 or newer. Check the source before trusting it,
+then try it the way a maintainer would.
+
+.Run directly from the URL
+[source,shell,subs="+attributes"]
 ----
+jbang {cookbook-url}/runnable-reproducer/reproduce.java
+----
+
+.Or download a copy to edit (replaces `reproduce.java` if it exists)
+[source,shell,subs="+attributes"]
+----
+curl -fsSLO {cookbook-url}/runnable-reproducer/reproduce.java
 jbang reproduce.java
 ----
 
@@ -34,31 +61,58 @@ Both numbers have the same value, so `compareTo` returns zero. But one has
 one decimal place and the other has two. `equals` cares about that difference
 in scale, and so does `HashSet`. That's documented behavior.
 
-The script exits successfully when it reproduces the surprise. Change
-`"1.00"` to `"1.0"` and run it again. Now it throws an exception:
+The script exits successfully when it reproduces the surprise.
+To see what happens when the check fails, open your local copy of
+ifdef::env-site[]
+xref:attachment$runnable-reproducer/reproduce.java[reproduce.java]
+endif::[]
+ifndef::env-site[]
+link:reproduce.java[reproduce.java]
+endif::[]
+and change `"1.00"` to `"1.0"`. Run `jbang reproduce.java` again. Now it throws an exception:
 you've made the two values equal and the reproducer no longer reproduces.
 
-ifdef::env-site[]
-.Source: reproduce.java
-[%collapsible]
-====
-[source,java]
+== Publish your reproducer as a Gist
+
+Now replace the `BigDecimal` example with the smallest case that shows your
+bug. If it needs a library, pin the version with `//DEPS group:artifact:version`.
+Run `jbang reproduce.java` locally and check that it still shows the problem.
+
+`gh gist create` makes an unlisted Gist by default. Anyone with the link
+can read it, including everyone who can see your issue. Remove credentials
+and private data before uploading.
+
+Sign in to the https://cli.github.com[GitHub CLI] with `gh auth login` if
+needed. From the directory containing `reproduce.java`, run:
+
+[source,shell]
 ----
-include::attachment$runnable-reproducer/reproduce.java[]
+gist=$(gh gist create reproduce.java)
+echo "$gist"
+jbang "$gist"
 ----
-====
-endif::[]
 
-== Share your own case
+JBang can run the Gist URL directly. Try it from another directory too.
+That catches cases where the script only works because a file happens to be
+in your project directory.
 
-Replace the values and check with the smallest case that demonstrates your issue.
-Add pinned `//DEPS group:artifact:version` lines if it needs a library.
-Attach the file to your issue, along with the command, expected and actual output,
-and the Java and JBang versions used to reproduce it.
-The recipient downloads the file and runs the same `jbang reproduce.java` command.
+== Open a GitHub issue with the command already filled in
 
-You can also publish it as a GitHub Gist and pass the gist URL directly to JBang.
-The recipient then needs only the command you share.
+Use the same URL in your bug report. In the same terminal, replace
+`OWNER/REPO` with the project you're reporting the bug against:
+
+[source,shell]
+----
+gh issue create --repo OWNER/REPO --web --body "To reproduce, run:
+
+    jbang $gist"
+----
+
+`--web` opens the issue form with the command filled in. Add a title,
+what you expected, the actual output and the Java and JBang versions you used.
+
+TIP: Editing the Gist changes what the command runs. To keep the original
+example reproducible, use the raw file URL for a specific Gist revision instead.
 
 == Next
 
@@ -70,4 +124,4 @@ ifndef::env-site[]
 * link:../jmh-benchmark/index.adoc[Measure a slow operation with JMH]
 * link:../async-profiler/index.adoc[Find where the program spends its time]
 endif::[]
-* https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html[BigDecimal's equality contract]
+* https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html[BigDecimal's equality contract]

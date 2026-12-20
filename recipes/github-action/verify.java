@@ -1,25 +1,23 @@
-//JAVA 17+
+//JAVA 25+
 //DESCRIPTION Fail a build if required repository files are missing or empty
 
-import java.nio.file.Files;
-import java.nio.file.Path;
+import static java.lang.IO.println;
+import static java.lang.System.err;
 
-public class verify {
-    public static void main(String[] args) throws Exception {
-        if (args.length == 0) {
-            System.err.println("Usage: jbang verify.java <required-file>...");
-            System.exit(2);
-        }
-        boolean failed = false;
-        for (String argument : args) {
-            Path file = Path.of(argument);
-            if (!Files.isRegularFile(file) || Files.size(file) == 0) {
-                System.err.println("Missing or empty file: " + argument);
-                failed = true;
-            } else {
-                System.out.println("OK: " + argument);
-            }
-        }
-        if (failed) System.exit(1);
+void main(String[] args) throws Exception {
+    if (args.length == 0) {
+        err.println("Usage: jbang verify.java <required-file>...");
+        System.exit(2);
     }
+    var failed = false;
+    for (var argument : args) {
+        var file = Path.of(argument);
+        if (!Files.isRegularFile(file) || Files.size(file) == 0) {
+            err.println("Missing or empty file: %s".formatted(argument));
+            failed = true;
+        } else {
+            println("OK: %s".formatted(argument));
+        }
+    }
+    if (failed) System.exit(1);
 }

@@ -6,11 +6,19 @@ runnable example. Tutorials about individual directives belong in the reference 
 . Copy link:recipe-template.adoc[the template] into `recipes/<task-name>/index.adoc`.
 . Put all required example files beside that page. Prefer a single Java file.
 . Use a task-oriented title, exact commands, prerequisites, and an expected result.
-. Write for someone arriving directly from a search engine. Link the files before
-  the first command, say where to save them, and use filenames such as `hello.java`.
-  Never require a cookbook checkout or use `recipes/<task>/` in reader commands.
-  If no files are needed, say the command works from any directory.
-. Pin library versions and state the minimum Java version with `//JAVA`.
+. Explain what the reader can do with JBang before introducing the example.
+  Show the code before asking them to run it. Include short files in full;
+  for longer files, include an excerpt and let readers expand the whole file.
+. For standalone scripts, start with a runnable URL as in
+  link:recipes/runnable-reproducer/index.adoc[the reproducer]. Use the
+  `cookbook-url` attribute and enable attribute substitution in the shell block.
+  Link local files when the reader needs to save or edit them. Say where
+  to run each command. Never require a cookbook checkout.
+. Start scripts with `//JAVA 25+` and pin library versions. Prefer compact source
+  files with `void main()` or `void main(String[] args)`. Use `var` for local variables
+  and `String.formatted()` for substitutions. Statically import `java.lang.IO.println`
+  for normal output and `java.lang.System.err` for diagnostics (`err.println(...)`).
+  Use a named class when a library needs one, as JMH does.
   Avoid credentials, paid services, and unnecessary dependencies.
   When bumping the pinned JBang version, update it everywhere it appears:
   the CI workflow, the Actions recipe's `workflow.yml`, and the container recipe's `Dockerfile`.
@@ -26,7 +34,7 @@ runnable example. Tutorials about individual directives belong in the reference 
 Test the documented commands in a fresh directory containing only the files a
 reader is told to save. For the Actions recipe, supply a sample project README.
 CI uses each recipe's directory as its working directory, or creates a disposable
-project, so its commands match that experience. Java checks run on Java 17 and 25.
+project, so its commands match that experience. Java checks run on Java 25 and 26.
 Reproduce those environments when changing Java requirements or annotation processing.
 
 The workflow checks CLI output, the reproducer's observation, catalog discovery,
@@ -57,6 +65,11 @@ Add further patterns to `antora.yml` when introducing other example file types.
 Use `ifdef::env-site[]` for Antora attachment links and `ifndef::env-site[]`
 for relative GitHub links, following the existing recipes. Keep the recipe prose
 in one file; do not copy it into `modules/ROOT/pages`.
+
+Antora uses the cookbook commit for remote builds. GitHub and local worktrees
+default to the published files on `main`. To test unpublished sources, pass
+`--attribute cookbook-url=http://localhost:8181/documentation/recipes/_attachments`
+to Antora, adjusting the base URL to match your server.
 
 Check the rendered page as a visitor: every source link resolves, its saved filename
 matches the command, included code comes from the tested file, and related recipe

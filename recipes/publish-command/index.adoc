@@ -1,14 +1,33 @@
 = Publish a JBang command from GitHub
 
-What do you send a colleague who wants to try your script?
-If they have JBang, one line will do: `jbang hello@YOUR_ACCOUNT Max`.
-They don't need to clone anything.
+Give your script a name people can remember. With a JBang catalog on
+GitHub, a colleague can run `jbang hello@YOUR_ACCOUNT Max` without
+knowing which file to download or where it lives.
+
+== What does the name point to?
+
+The part before `@` is the command name. The catalog maps `hello` to
+`hello.java` in the same directory. The Java file requests Java 25 or newer.
+
+ifdef::env-site[]
+.jbang-catalog.json
+[source,json]
+----
+include::attachment$publish-command/jbang-catalog.json[]
+----
+
+.hello.java
+[source,java]
+----
+include::attachment$publish-command/hello.java[]
+----
+endif::[]
 
 == Try it locally
 
-The part before `@` is the command name. A catalog tells
+Save the two files side by side so you can test the alias with
 https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
-what to run when it sees that name. Save these two files side by side:
+before publishing:
 
 ifdef::env-site[]
 * xref:attachment$publish-command/hello.java[hello.java] is the program.
@@ -27,26 +46,7 @@ jbang hello Max
 ----
 
 JBang finds `jbang-catalog.json` in the current directory, resolves `hello.java`
-beside it, and prints `Hello Max!`. The Java file requests Java 17 or newer.
-
-ifdef::env-site[]
-.Source: jbang-catalog.json
-[%collapsible]
-====
-[source,json]
-----
-include::attachment$publish-command/jbang-catalog.json[]
-----
-====
-.Source: hello.java
-[%collapsible]
-====
-[source,java]
-----
-include::attachment$publish-command/hello.java[]
-----
-====
-endif::[]
+beside it, and prints `Hello Max!`.
 
 == Publish it
 

@@ -1,27 +1,59 @@
 = Turn a Java file into an installed command
 
-Yesterday it was a one-off script. Today you're typing the full path to it
-for the fifth time. Give it a name and let your shell find it.
+:cookbook-url: https://raw.githubusercontent.com/jbangdev/jbang-cookbook/main/recipes
+ifdef::env-site[]
+include::partial$run-url.adoc[]
+endif::[]
 
-== Try it
+Turn a Java file into a shell command with `jbang app install`.
+Instead of typing the path to the file every time, you can invoke it
+by name from any directory. Edit the file and the command changes too.
 
-You'll need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang].
-The example asks for Java 17 or newer.
+== Try it before you install it
+
+Here's the whole program. It asks
+https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
+for Java 25 or newer and greets whoever you name. The arguments after
+the script name go straight to `void main(String[] args)`. You don't
+need to declare a class.
 
 ifdef::env-site[]
-Save xref:attachment$install-command/hello.java[hello.java] somewhere you want to keep it.
+.hello.java
+[source,java]
+----
+include::attachment$install-command/hello.java[]
+----
 endif::[]
 ifndef::env-site[]
-Save link:hello.java[hello.java] somewhere you want to keep it.
+link:hello.java[Read hello.java]
 endif::[]
-Open a terminal there and try the file:
 
-[source,shell]
+.Run directly from the URL
+[source,shell,subs="+attributes"]
 ----
+jbang {cookbook-url}/install-command/hello.java Max
+----
+
+.Or download a copy to edit (replaces `hello.java` if it exists)
+[source,shell,subs="+attributes"]
+----
+curl -fsSLO {cookbook-url}/install-command/hello.java
 jbang hello.java Max
 ----
 
-It prints `Hello Max!`. Now install it as `greet`:
+It prints `Hello Max!`.
+
+== Install an editable copy
+
+If you ran the URL directly, save
+ifdef::env-site[]
+xref:attachment$install-command/hello.java[hello.java]
+endif::[]
+ifndef::env-site[]
+link:hello.java[hello.java]
+endif::[]
+somewhere you want to keep it. From the directory containing the file,
+install it as `greet`:
 
 [source,shell]
 ----
@@ -40,17 +72,6 @@ greet Max
 You get the same greeting. Now change `Hello` to `Hi` in the Java file,
 save it and run `greet Max` again. You didn't have to reinstall anything.
 That's also why you need to keep the file around: the command points to it.
-
-ifdef::env-site[]
-.Source: hello.java
-[%collapsible]
-====
-[source,java]
-----
-include::attachment$install-command/hello.java[]
-----
-====
-endif::[]
 
 == Use your own script
 

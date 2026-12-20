@@ -12,27 +12,32 @@ jbang com.github.lalyos:jfiglet:0.0.9 'Hello JBang!'
 That's JFiglet printing your message in ASCII art. Change the message and
 run it again. JBang already has the JAR cached.
 
-For the other recipes, save the files linked on the page you pick.
-JBang downloads a suitable JDK if you need one. The container recipe
-only needs Docker.
+When a command starts with `jbang https://`, you can run it as written.
+Read the source before you accept JBang's trust prompt. Save a local copy
+when you want to make changes.
+
+Most examples use Java 25's compact source files. You can start with
+`void main()` and leave out the class declaration. The `//JAVA 25+` line
+tells JBang to find or download a suitable JDK. For the container recipe,
+all you need locally is Docker.
 
 == Run something
 
 * link:recipes/run-maven-cli/index.adoc[Print a banner with JFiglet or decompile a class with CFR]
   Both run straight from Maven Central.
-* link:recipes/http-json/index.adoc[Is it windier in Paris or Berlin?]
-  Read two fields from a weather API with Jackson.
+* link:recipes/http-json/index.adoc[Call a JSON API from one Java file]
+  Use Jackson to find out whether it's windier in Paris or Berlin.
 * link:recipes/maven-central-cache/index.adoc[Stop downloading the same JAR from Maven Central]
   Share a local Reposilite cache across Maven, Gradle and JBang.
 
 == Figure out what happened
 
-* link:recipes/runnable-reproducer/index.adoc[Why can’t my `HashSet` find `1.00`?]
-  Turn a surprising `BigDecimal` result into a runnable bug report.
-* link:recipes/jmh-benchmark/index.adoc[Does `Integer.parseInt` care how many digits you give it?]
-  Compare two inputs with JMH.
-* link:recipes/async-profiler/index.adoc[Where did those five seconds go?]
-  Read an async-profiler flame graph for a program that counts primes.
+* link:recipes/runnable-reproducer/index.adoc[Share a bug reproducer as one command]
+  Show a maintainer exactly how two `BigDecimal` values compare.
+* link:recipes/jmh-benchmark/index.adoc[Run a JMH benchmark without creating a project]
+  Compare the time it takes to parse one digit and six.
+* link:recipes/async-profiler/index.adoc[Profile a program without changing its code]
+  Find out where a prime counter spends its time in an async-profiler flame graph.
 
 == Put a script to work
 
@@ -54,7 +59,7 @@ Feature explanations belong in the
 https://www.jbang.dev/documentation/jbang/latest/index.html[JBang reference documentation].
 
 The link:.github/workflows/test-recipes.yml[CI workflow] exercises all ten recipes
-on Linux: Java checks use Java 17 and 25; separate jobs build and run the container
+on Linux: Java checks use Java 25 and 26; separate jobs build and run the container
 and resolve dependencies through the Maven Central cache.
 Catalog publication remains a manual step. Benchmark timings are not pass/fail thresholds.
 

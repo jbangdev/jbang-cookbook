@@ -1,23 +1,52 @@
 = Use Java as a GitHub Actions scripting language
 
-You shouldn't have to push a commit just to find out if your CI check works.
-Here we'll make a build fail if a required file is missing or empty.
+:cookbook-url: https://raw.githubusercontent.com/jbangdev/jbang-cookbook/main/recipes
+ifdef::env-site[]
+include::partial$run-url.adoc[]
+endif::[]
 
-== Try it in your project
+Run a GitHub Actions check on your laptop before you push.
+With https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang],
+the same Java file runs in your terminal and on the GitHub runner.
+You can debug the check without committing a series of guesses to the workflow.
 
-You'll need https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
-locally. The script asks for Java 17 or newer.
+== Check the files in your project
+
+This script checks every filename you give it. It reports all missing or
+empty files before it fails the build.
 
 ifdef::env-site[]
-Save xref:attachment$github-action/verify.java[verify.java] in your project's root directory,
+[source,java]
+----
+include::attachment$github-action/verify.java[lines="13..22",indent=0]
+----
+
+.Full source: verify.java
+[%collapsible]
+====
+[source,java]
+----
+include::attachment$github-action/verify.java[]
+----
+====
 endif::[]
 ifndef::env-site[]
-Save link:verify.java[verify.java] in your project's root directory,
+link:verify.java[Read verify.java]
 endif::[]
-then run from a terminal there:
 
-[source,shell]
+From the root of your project, try it on your README. The script asks for
+Java 25 or newer and reads files relative to the directory you run it from.
+
+.Run directly from the URL
+[source,shell,subs="+attributes"]
 ----
+jbang {cookbook-url}/github-action/verify.java README.md
+----
+
+.Or download a copy to edit (replaces `verify.java` if it exists)
+[source,shell,subs="+attributes"]
+----
+curl -fsSLO {cookbook-url}/github-action/verify.java
 jbang verify.java README.md
 ----
 
@@ -29,18 +58,17 @@ You'll still see the first file pass, followed by `Missing or empty file:`
 and the second filename. The script checks every file before it exits with
 code 1. That's what turns the GitHub Actions step red.
 
-ifdef::env-site[]
-.Source: verify.java
-[%collapsible]
-====
-[source,java]
-----
-include::attachment$github-action/verify.java[]
-----
-====
-endif::[]
-
 == Run the same check on GitHub
+
+If you ran the URL directly, save
+ifdef::env-site[]
+xref:attachment$github-action/verify.java[verify.java]
+endif::[]
+ifndef::env-site[]
+link:verify.java[verify.java]
+endif::[]
+in your project's root directory. Now your workflow can run the exact
+version of the check committed with the project.
 
 ifdef::env-site[]
 Save xref:attachment$github-action/workflow.yml[workflow.yml] as
@@ -50,12 +78,17 @@ ifndef::env-site[]
 Save link:workflow.yml[workflow.yml] as `.github/workflows/verify-files.yml`
 in your project, creating the directories if needed.
 endif::[]
-Keep `verify.java` at the project root. The workflow installs Java and JBang,
+The workflow installs Java and JBang,
 then runs the same `jbang verify.java README.md` check.
 Change the filename in its last line if you changed it above.
 
 ifdef::env-site[]
-.Source: workflow.yml
+[source,yaml]
+----
+include::attachment$github-action/workflow.yml[lines="20..23",indent=0]
+----
+
+.Full source: workflow.yml
 [%collapsible]
 ====
 [source,yaml]

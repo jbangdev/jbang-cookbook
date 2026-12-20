@@ -1,8 +1,8 @@
-//JAVA 17+
+//JAVA 25+
 
-public class app {
-    public static void main(String[] args) {
-        String name = args.length == 0 ? "container" : args[0];
-        System.out.println("Hello " + name + "!");
-    }
+import static java.lang.IO.println;
+
+void main(String[] args) {
+    var name = args.length == 0 ? "container" : args[0];
+    println("Hello %s!".formatted(name));
 }

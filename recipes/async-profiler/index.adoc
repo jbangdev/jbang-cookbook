@@ -1,24 +1,52 @@
 = Profile a Java program with async-profiler
 
-This program spends five seconds counting primes. Where does the time go?
-You can find out without touching the source. JBang loads async-profiler as a Java agent.
+:cookbook-url: https://raw.githubusercontent.com/jbangdev/jbang-cookbook/main/recipes
+ifdef::env-site[]
+include::partial$run-url.adoc[]
+endif::[]
 
-== Try it
+Use https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
+to attach async-profiler at launch. You can get a flame graph without
+adding a dependency to the application or changing its source.
 
-This works on Linux and macOS, on platforms supported by async-profiler.
-https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
-selects Java 17 or newer and downloads the profiler when needed.
+== Profile a five-second run
+
+The example keeps one thread busy counting primes. Look at the loop:
+it calls `countPrimes` repeatedly, but how much work does that method do itself?
 
 ifdef::env-site[]
-Save xref:attachment$async-profiler/Example.java[Example.java] in any directory.
+[source,java]
+----
+include::attachment$async-profiler/Example.java[lines="5..12",indent=0]
+----
+
+.Full source: Example.java
+[%collapsible]
+====
+[source,java]
+----
+include::attachment$async-profiler/Example.java[]
+----
+====
 endif::[]
 ifndef::env-site[]
-Save link:Example.java[Example.java] in any directory.
+link:Example.java[Read Example.java]
 endif::[]
-Open a terminal there and run:
 
-[source,shell]
+Run this in a directory where you can write `profile.html`. You'll need a
+Linux or macOS platform supported by async-profiler. JBang downloads
+the agent and selects Java 25 or newer.
+
+.Run directly from the URL
+[source,shell,subs="+attributes"]
 ----
+jbang --javaagent=me.bechberger:ap-loader-all:4.4-13=start,event=wall,file=profile.html {cookbook-url}/async-profiler/Example.java
+----
+
+.Or download a copy to edit (replaces `Example.java` if it exists)
+[source,shell,subs="+attributes"]
+----
+curl -fsSLO {cookbook-url}/async-profiler/Example.java
 jbang --javaagent=me.bechberger:ap-loader-all:4.4-13=start,event=wall,file=profile.html Example.java
 ----
 
@@ -42,20 +70,17 @@ A wide frame means the profiler often caught that method on the stack.
 It doesn't tell you how many times the method ran. And since we're sampling
 wall-clock time, even a JVM thread that's asleep can have a wide frame.
 
-ifdef::env-site[]
-.Source: Example.java
-[%collapsible]
-====
-[source,java]
-----
-include::attachment$async-profiler/Example.java[]
-----
-====
-endif::[]
-
 == Profile your own program
 
-Replace `Example.java` with your application. Keep it running long enough to
+Replace the URL or `Example.java` with the path to your own program. To experiment with
+the loop instead, save
+ifdef::env-site[]
+xref:attachment$async-profiler/Example.java[Example.java]
+endif::[]
+ifndef::env-site[]
+link:Example.java[Example.java]
+endif::[]
+and use `Example.java` in place of the URL. Keep it running long enough to
 collect useful samples, then let it exit normally so the profiler writes the report.
 
 The example samples wall-clock time, including time spent waiting. For CPU
