@@ -1,18 +1,19 @@
 = <Accomplish one concrete task>
 
-<Start with a question or a situation the reader will recognize.
-For example: Why does Gradle download a JAR Maven just downloaded?>
+<Lead with what JBang lets the reader do. Then introduce the example.
+For instance, show how to share a bug report as one command before explaining the bug.>
 
 == Try it
 
 <Link to JBang installation and mention only additional requirements for this task.>
 
-<Before the first command, link every required source file. Tell the reader what
-filename to save it as and where. Use Antora attachment links on the website and
-relative file links on GitHub, following an existing recipe.>
+<Show short files inline. For a longer file, include the interesting lines
+and put the full source in a collapsible block directly below. Use include
+directives so both come from the file CI tests.>
 
-<Tell the reader to open a terminal in the directory where they saved the files.
-If the command needs no files, say it can run from any directory.>
+<If JBang can run the URL, follow the runnable-reproducer recipe for the URL
+attribute and command. Otherwise link the files before the step that needs them.
+Say where to run the command.>
 
 [source,shell]
 ----
@@ -28,8 +29,7 @@ jbang <example>.java
 <Give the reader one thing to change and say what to look for when they
 run it again. Then show how to apply the trick to their own code.>
 
-<Optionally include the actual source in a collapsible block so website readers
-can inspect it without leaving the page. Never maintain a pasted copy.>
+<Link editable copies using Antora attachments on the site and relative links on GitHub.>
 
 == Next
 

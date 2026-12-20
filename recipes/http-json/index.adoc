@@ -1,22 +1,43 @@
 = Call an HTTP API and parse JSON
 
-Is it windier in Paris or Berlin? Ask https://open-meteo.com[Open-Meteo].
-You don't need an API key, just an internet connection and
-https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang].
+:cookbook-url: https://raw.githubusercontent.com/jbangdev/jbang-cookbook/main/recipes
+ifdef::env-site[]
+include::partial$run-url.adoc[]
+endif::[]
 
-== Check the weather in Paris
+Need two fields from a JSON response? With
+https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
+you can use Jackson in a single Java file. These two lines tell JBang
+which Java version to use and which library to put on the classpath:
 
 ifdef::env-site[]
-Save xref:attachment$http-json/weather.java[weather.java] in any directory,
+[source,java]
+----
+include::attachment$http-json/weather.java[lines="1..2",indent=0]
+----
+
+.Full source: weather.java
+[%collapsible]
+====
+[source,java]
+----
+include::attachment$http-json/weather.java[]
+----
+====
 endif::[]
 ifndef::env-site[]
-Save link:weather.java[weather.java] in any directory,
+link:weather.java[Read weather.java]
 endif::[]
-open a terminal there, and run:
 
-[source,shell]
+== Try it with live weather data
+
+Is it windier in Paris or Berlin? The script asks https://open-meteo.com[Open-Meteo]
+for the current temperature and wind speed. You need internet access but no API key.
+Run it from any directory to check Paris:
+
+[source,shell,subs="+attributes"]
 ----
-jbang weather.java
+jbang {cookbook-url}/http-json/weather.java
 ----
 
 ----
@@ -26,29 +47,25 @@ Temperature at 48.8567,2.3508: 7.9°C, wind 3.7 km/h
 Your numbers will vary. Leave out the coordinates and you get Paris.
 For Berlin, pass the latitude first, then the longitude:
 
-[source,shell]
+[source,shell,subs="+attributes"]
 ----
-jbang weather.java 52.52 13.41
+jbang {cookbook-url}/http-json/weather.java 52.52 13.41
 ----
 
 Compare the wind speeds, then try the coordinates of your own town.
 If the server returns a status other than 200, the script prints the status and exits with code 1.
 
-ifdef::env-site[]
-.Source: weather.java
-[%collapsible]
-====
-[source,java]
-----
-include::attachment$http-json/weather.java[]
-----
-====
-endif::[]
-
 == Call your own API
 
-The JDK supplies `HttpClient`. The two lines at the top of `weather.java`
-tell JBang to use Java 17 or newer and fetch a specific version of Jackson.
+Save
+ifdef::env-site[]
+xref:attachment$http-json/weather.java[weather.java]
+endif::[]
+ifndef::env-site[]
+link:weather.java[weather.java]
+endif::[]
+and run `jbang weather.java` beside it as you edit. The JDK supplies
+`HttpClient`, so Jackson is the only dependency you need to declare.
 
 Look at `readTree(response.body()).path("current_weather")`. That last call
 takes you inside the `current_weather` object, where `temperature` and

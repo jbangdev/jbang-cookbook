@@ -1,9 +1,12 @@
 = Cache Maven Central on your own machine
 
+Use `jbang app install` to put a Maven Central cache on your laptop.
+JBang takes care of the JDK and installs https://reposilite.com[Reposilite]
+as a command you can start from your terminal.
+
 Ever watched Gradle download a JAR you just saw Maven download?
-They keep separate copies. With https://reposilite.com[Reposilite] running
-on your machine, they still do. The difference is where the second copy
-comes from: `localhost` instead of Maven Central.
+They'll still keep separate copies. With Reposilite running, the second
+download comes from `localhost` instead of Maven Central.
 
 Let's try that with two empty local repositories. Once the first has its JAR,
 you can turn off Wi-Fi and see if the second one gets it too.
@@ -22,6 +25,14 @@ Save link:configuration.shared.json[configuration.shared.json] in that directory
 endif::[]
 Look for `"store": true` in that file. That's what tells Reposilite to
 keep a copy of the files it fetches from Maven Central.
+
+ifdef::env-site[]
+.configuration.shared.json
+[source,json]
+----
+include::attachment$maven-central-cache/configuration.shared.json[]
+----
+endif::[]
 
 Install Reposilite once. The `@fatjar` contains the server and its dependencies.
 JBang finds a JDK (Java 21 or newer) or downloads one for you.
@@ -43,17 +54,6 @@ reposilite --hostname 127.0.0.1 --port 8765 --shared-configuration configuration
 
 Leave this terminal open. Reposilite listens only on your machine.
 Keep it that way: the example repository is public and uses plain HTTP.
-
-ifdef::env-site[]
-.Source: configuration.shared.json
-[%collapsible]
-====
-[source,json]
-----
-include::attachment$maven-central-cache/configuration.shared.json[]
-----
-====
-endif::[]
 
 == Fill the cache
 
@@ -143,6 +143,14 @@ into its `<mirrors>` section. Otherwise save the download as `~/.m2/settings.xml
 JBang reads this file too. The `<mirrorOf>central</mirrorOf>` entry leaves
 other repositories such as JitPack alone.
 
+ifdef::env-site[]
+.settings.xml
+[source,xml]
+----
+include::attachment$maven-central-cache/settings.xml[]
+----
+endif::[]
+
 === Gradle
 
 ifdef::env-site[]
@@ -151,6 +159,22 @@ endif::[]
 ifndef::env-site[]
 Download link:reposilite.gradle[reposilite.gradle].
 endif::[]
+ifdef::env-site[]
+[source,groovy]
+----
+include::attachment$maven-central-cache/reposilite.gradle[lines="6..9",indent=0]
+----
+
+.Full source: reposilite.gradle
+[%collapsible]
+====
+[source,groovy]
+----
+include::attachment$maven-central-cache/reposilite.gradle[]
+----
+====
+endif::[]
+
 Try it on one build first. From your project directory, point Gradle at
 the downloaded init script:
 
@@ -162,25 +186,6 @@ the downloaded init script:
 The script replaces Maven Central URLs with the local mirror URL.
 To use it across projects, put it in `~/.gradle/init.d/`.
 To switch back, remove the script. For Maven, remove the mirror entry.
-
-ifdef::env-site[]
-.Source: settings.xml
-[%collapsible]
-====
-[source,xml]
-----
-include::attachment$maven-central-cache/settings.xml[]
-----
-====
-.Source: reposilite.gradle
-[%collapsible]
-====
-[source,groovy]
-----
-include::attachment$maven-central-cache/reposilite.gradle[]
-----
-====
-endif::[]
 
 == Keep it running on macOS
 

@@ -1,11 +1,21 @@
 = Build a container directly from Java source
 
-You have a Java file. The person who wants to run it has Docker, but no JDK.
-Use Docker for the build too. You only need Docker running on your machine.
+Use JBang to build a runnable JAR inside Docker. Anyone with Docker
+can then run your Java program, even if they have neither JBang nor a JDK
+installed. The finished image only needs a Java runtime and your JAR.
 
 == Get the files
 
-Choose an empty directory for this example.
+The example greets whoever you name on the command line.
+ifdef::env-site[]
+.app.java
+[source,java]
+----
+include::attachment$docker-image/app.java[]
+----
+endif::[]
+
+Choose an empty directory for the two files.
 
 ifdef::env-site[]
 Save xref:attachment$docker-image/app.java[app.java] there, then save the following
@@ -41,17 +51,6 @@ Look at the two `FROM` lines. The first stage uses JBang to build `app.jar`.
 The second starts over with a Java 17 runtime and copies just that JAR from
 the build. There's no JBang in the final image. The example runs as a non-root
 user and doesn't need a network connection at runtime.
-
-ifdef::env-site[]
-.Source: app.java
-[%collapsible]
-====
-[source,java]
-----
-include::attachment$docker-image/app.java[]
-----
-====
-endif::[]
 
 == Package your own code
 

@@ -1,33 +1,27 @@
 = Benchmark a Java snippet with JMH
 
-How much longer does it take to parse `123456` than `7`?
-Start with one number, then ask JMH to try both without recompiling the benchmark.
+:cookbook-url: https://raw.githubusercontent.com/jbangdev/jbang-cookbook/main/recipes
+ifdef::env-site[]
+include::partial$run-url.adoc[]
+endif::[]
+
+You can benchmark a method with JMH without setting up a benchmark project.
+https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
+runs the annotation processor that generates the JMH harness, then launches
+it. The benchmark, dependencies and run settings travel together in one file.
 
 == Time a call to `Integer.parseInt`
 
-https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
-selects Java 17 or newer and downloads JMH on first run.
+Does parsing six digits take six times as long as parsing one?
+Start with the six-digit input. The `@Param` field lets us change it later.
 
 ifdef::env-site[]
-Save xref:attachment$jmh-benchmark/ParseBench.java[ParseBench.java] in any directory
-endif::[]
-ifndef::env-site[]
-Save link:ParseBench.java[ParseBench.java] in any directory
-endif::[]
-and run it from a terminal there:
-
-[source,shell]
+[source,java]
 ----
-jbang ParseBench.java
+include::attachment$jmh-benchmark/ParseBench.java[lines="27..33",indent=0]
 ----
 
-After roughly 12 seconds of warmup and measurement, plus startup time, JMH
-prints a result for `ParseBench.parseInteger` in `ns/op`.
-The file supplies the run settings: two JVM forks, each with three one-second
-warmup iterations and three one-second measurement iterations.
-
-ifdef::env-site[]
-.Source: ParseBench.java
+.Full source: ParseBench.java
 [%collapsible]
 ====
 [source,java]
@@ -36,15 +30,30 @@ include::attachment$jmh-benchmark/ParseBench.java[]
 ----
 ====
 endif::[]
+ifndef::env-site[]
+link:ParseBench.java[Read ParseBench.java]
+endif::[]
+
+Run this from any directory. JBang selects Java 17 or newer and downloads JMH:
+
+[source,shell,subs="+attributes"]
+----
+jbang {cookbook-url}/jmh-benchmark/ParseBench.java
+----
+
+After roughly 12 seconds of warmup and measurement, plus startup time, JMH
+prints a result for `ParseBench.parseInteger` in `ns/op`.
+The file supplies the run settings: two JVM forks, each with three one-second
+warmup iterations and three one-second measurement iterations.
 
 == Does the number of digits matter?
 
 The field named `text` has a default value of `"123456"` in its `@Param` annotation.
 Override it on the command line:
 
-[source,shell]
+[source,shell,subs="+attributes"]
 ----
-jbang ParseBench.java -p text=7,123456
+jbang {cookbook-url}/jmh-benchmark/ParseBench.java -p text=7,123456
 ----
 
 Look for two rows in the final table, one for each value of `(text)`.
@@ -53,7 +62,15 @@ If the error ranges overlap, try a longer run before declaring a winner.
 
 == Measure your own code
 
-Replace `parseInteger` with your operation. Return its result so JMH consumes it,
+Save
+ifdef::env-site[]
+xref:attachment$jmh-benchmark/ParseBench.java[ParseBench.java]
+endif::[]
+ifndef::env-site[]
+link:ParseBench.java[ParseBench.java]
+endif::[]
+and replace `parseInteger` with your operation. Run `jbang ParseBench.java`
+in the directory where you saved it. Return its result so JMH consumes it,
 and use state or parameters for inputs instead of constants inside the method.
 Keep the package declaration and dependency lines; JMH needs its generated harness.
 

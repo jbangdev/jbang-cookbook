@@ -1,0 +1,3 @@
+ifndef::page-origin-worktree[]
+:cookbook-url: https://raw.githubusercontent.com/jbangdev/jbang-cookbook/{page-origin-refhash}/recipes
+endif::[]

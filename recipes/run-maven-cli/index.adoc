@@ -1,7 +1,9 @@
 = Run a Maven Central CLI without installing it
 
-You found a tool on Maven Central. Do you need to download the JAR, find
-its dependencies and put them all on the classpath?
+Run a command-line tool straight from Maven Central by giving JBang its
+Maven coordinates. JBang downloads the JAR, finds its dependencies and
+sets up the classpath. You can try the tool without installing a command
+or creating a Maven project.
 
 == Try it with JFiglet
 
