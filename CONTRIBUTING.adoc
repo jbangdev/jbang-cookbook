@@ -16,8 +16,9 @@ runnable example. Tutorials about individual directives belong in the reference 
   to run each command. Never require a cookbook checkout.
 . Start scripts with `//JAVA 25+` and pin library versions. Prefer compact source
   files with `void main()` or `void main(String[] args)`. Use `var` for local variables
-  and `String.formatted()` for substitutions. Use a named class when a
-  library needs one, as JMH does.
+  and `String.formatted()` for substitutions. Statically import `java.lang.IO.println`
+  for normal output and `java.lang.System.err` for diagnostics (`err.println(...)`).
+  Use a named class when a library needs one, as JMH does.
   Avoid credentials, paid services, and unnecessary dependencies.
   When bumping the pinned JBang version, update it everywhere it appears:
   the CI workflow, the Actions recipe's `workflow.yml`, and the container recipe's `Dockerfile`.

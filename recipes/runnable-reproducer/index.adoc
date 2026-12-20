@@ -19,7 +19,7 @@ Here's the comparison at the heart of the example:
 ifdef::env-site[]
 [source,java]
 ----
-include::attachment$runnable-reproducer/reproduce.java[lines="4..7",indent=0]
+include::attachment$runnable-reproducer/reproduce.java[lines="6..9",indent=0]
 ----
 
 .Full source: reproduce.java

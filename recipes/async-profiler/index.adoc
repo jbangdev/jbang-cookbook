@@ -17,7 +17,7 @@ it calls `countPrimes` repeatedly, but how much work does that method do itself?
 ifdef::env-site[]
 [source,java]
 ----
-include::attachment$async-profiler/Example.java[lines="3..10",indent=0]
+include::attachment$async-profiler/Example.java[lines="5..12",indent=0]
 ----
 
 .Full source: Example.java

@@ -18,7 +18,7 @@ empty files before it fails the build.
 ifdef::env-site[]
 [source,java]
 ----
-include::attachment$github-action/verify.java[lines="10..19",indent=0]
+include::attachment$github-action/verify.java[lines="13..22",indent=0]
 ----
 
 .Full source: verify.java

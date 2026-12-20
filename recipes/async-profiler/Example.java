@@ -1,12 +1,14 @@
 //JAVA 25+
 
+import static java.lang.IO.println;
+
 void main() {
     var start = System.nanoTime();
     var checksum = 0L;
     do {
         checksum += countPrimes(20_000);
     } while (System.nanoTime() - start < TimeUnit.SECONDS.toNanos(5));
-    IO.println("Checksum: %d".formatted(checksum));
+    println("Checksum: %d".formatted(checksum));
 }
 
 int countPrimes(int limit) {

@@ -5,6 +5,9 @@
 import module java.net.http;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import static java.lang.IO.println;
+import static java.lang.System.err;
+
 void main(String[] args) throws Exception {
     var latitude = args.length > 0 ? args[0] : "48.8567";
     var longitude = args.length > 1 ? args[1] : "2.3508";
@@ -15,12 +18,12 @@ void main(String[] args) throws Exception {
     var response = HttpClient.newHttpClient()
             .send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() != 200) {
-        System.err.println("Request failed with HTTP %d".formatted(response.statusCode()));
+        err.println("Request failed with HTTP %d".formatted(response.statusCode()));
         System.exit(1);
     }
 
     var current = new ObjectMapper().readTree(response.body()).path("current_weather");
-    IO.println("Temperature at %s,%s: %s°C, wind %s km/h".formatted(
+    println("Temperature at %s,%s: %s°C, wind %s km/h".formatted(
             latitude, longitude,
             current.path("temperature").asText(),
             current.path("windspeed").asText()));
