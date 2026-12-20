@@ -6,14 +6,14 @@ void main(String[] args) throws Exception {
         System.err.println("Usage: jbang verify.java <required-file>...");
         System.exit(2);
     }
-    boolean failed = false;
-    for (String argument : args) {
-        Path file = Path.of(argument);
+    var failed = false;
+    for (var argument : args) {
+        var file = Path.of(argument);
         if (!Files.isRegularFile(file) || Files.size(file) == 0) {
-            System.err.println("Missing or empty file: " + argument);
+            System.err.println("Missing or empty file: %s".formatted(argument));
             failed = true;
         } else {
-            IO.println("OK: " + argument);
+            IO.println("OK: %s".formatted(argument));
         }
     }
     if (failed) System.exit(1);

@@ -3,11 +3,11 @@
 void main() {
     var left = new BigDecimal("1.0");
     var right = new BigDecimal("1.00");
-    boolean equal = left.equals(right);
-    int comparison = left.compareTo(right);
+    var equal = left.equals(right);
+    var comparison = left.compareTo(right);
 
-    IO.println("equals: " + equal);
-    IO.println("compareTo: " + comparison);
+    IO.println("equals: %b".formatted(equal));
+    IO.println("compareTo: %d".formatted(comparison));
     if (equal || comparison != 0) {
         throw new IllegalStateException("The documented observation changed");
     }
