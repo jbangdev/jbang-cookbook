@@ -19,7 +19,7 @@ Here's the comparison at the heart of the example:
 ifdef::env-site[]
 [source,java]
 ----
-include::attachment$runnable-reproducer/reproduce.java[lines="7..10",indent=0]
+include::attachment$runnable-reproducer/reproduce.java[lines="4..7",indent=0]
 ----
 
 .Full source: reproduce.java
@@ -35,7 +35,7 @@ ifndef::env-site[]
 link:reproduce.java[Read reproduce.java]
 endif::[]
 
-The file asks for Java 17 or newer. Check the source before trusting it,
+The file asks for Java 25 or newer. Check the source before trusting it,
 then try it the way a maintainer would.
 
 .Run directly from the URL
@@ -94,4 +94,4 @@ ifndef::env-site[]
 * link:../jmh-benchmark/index.adoc[Measure a slow operation with JMH]
 * link:../async-profiler/index.adoc[Find where the program spends its time]
 endif::[]
-* https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html[BigDecimal's equality contract]
+* https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html[BigDecimal's equality contract]

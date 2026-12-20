@@ -48,7 +48,7 @@ to a command. Docker appends it to the `ENTRYPOINT`, so Java sees it as `args[0]
 == What ends up in the image?
 
 Look at the two `FROM` lines. The first stage uses JBang to build `app.jar`.
-The second starts over with a Java 17 runtime and copies just that JAR from
+The second starts over with a Java 25 runtime and copies just that JAR from
 the build. There's no JBang in the final image. The example runs as a non-root
 user and doesn't need a network connection at runtime.
 

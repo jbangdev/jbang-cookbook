@@ -18,7 +18,7 @@ empty files before it fails the build.
 ifdef::env-site[]
 [source,java]
 ----
-include::attachment$github-action/verify.java[lines="14..23",indent=0]
+include::attachment$github-action/verify.java[lines="10..19",indent=0]
 ----
 
 .Full source: verify.java
@@ -35,7 +35,7 @@ link:verify.java[Read verify.java]
 endif::[]
 
 From the root of your project, try it on your README. The script asks for
-Java 17 or newer and reads files relative to the directory you run it from.
+Java 25 or newer and reads files relative to the directory you run it from.
 
 .Run directly from the URL
 [source,shell,subs="+attributes"]

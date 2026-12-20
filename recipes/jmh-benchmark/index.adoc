@@ -34,7 +34,7 @@ ifndef::env-site[]
 link:ParseBench.java[Read ParseBench.java]
 endif::[]
 
-JBang selects Java 17 or newer and downloads JMH on the first run.
+JBang selects Java 25 or newer and downloads JMH on the first run.
 
 .Run directly from the URL
 [source,shell,subs="+attributes"]
@@ -80,7 +80,9 @@ endif::[]
 and replace `parseInteger` with your operation. Run `jbang ParseBench.java`
 in the directory where you saved it. Return its result so JMH consumes it,
 and use state or parameters for inputs instead of constants inside the method.
-Keep the package declaration and dependency lines; JMH needs its generated harness.
+Keep the package declaration, named class and dependency lines.
+JMH generates its harness from a public benchmark class in a named package,
+so this example can't use a compact source file.
 
 To give each input more warmup and measurement time, run:
 

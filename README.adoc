@@ -14,8 +14,12 @@ run it again. JBang already has the JAR cached.
 
 When a command starts with `jbang https://`, you can run it as written.
 Read the source before you accept JBang's trust prompt. Save a local copy
-when you want to make changes. JBang can download a suitable JDK for you.
-The container recipe only needs Docker.
+when you want to make changes.
+
+Most examples use Java 25's compact source files. You can start with
+`void main()` and leave out the class declaration. The `//JAVA 25+` line
+tells JBang to find or download a suitable JDK. For the container recipe,
+all you need locally is Docker.
 
 == Run something
 
@@ -55,7 +59,7 @@ Feature explanations belong in the
 https://www.jbang.dev/documentation/jbang/latest/index.html[JBang reference documentation].
 
 The link:.github/workflows/test-recipes.yml[CI workflow] exercises all ten recipes
-on Linux: Java checks use Java 17 and 25; separate jobs build and run the container
+on Linux: Java checks use Java 25 and 26; separate jobs build and run the container
 and resolve dependencies through the Maven Central cache.
 Catalog publication remains a manual step. Benchmark timings are not pass/fail thresholds.
 

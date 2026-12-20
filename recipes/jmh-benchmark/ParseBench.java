@@ -1,4 +1,4 @@
-//JAVA 17+
+//JAVA 25+
 //DEPS org.openjdk.jmh:jmh-core:1.37
 //DEPS org.openjdk.jmh:jmh-generator-annprocess:1.37
 //JAVAC_OPTIONS -proc:full
@@ -32,7 +32,7 @@ public class ParseBench {
         return Integer.parseInt(text);
     }
 
-    public static void main(String[] args) throws Exception {
+    void main(String[] args) throws Exception {
         org.openjdk.jmh.Main.main(args);
     }
 }

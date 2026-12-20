@@ -35,11 +35,11 @@ include::attachment$maven-central-cache/configuration.shared.json[]
 endif::[]
 
 Install Reposilite once. The `@fatjar` contains the server and its dependencies.
-JBang finds a JDK (Java 21 or newer) or downloads one for you.
+JBang finds a JDK (Java 25 or newer) or downloads one for you.
 
 [source,shell]
 ----
-jbang app install --java 21+ --name reposilite --repos https://maven.reposilite.com/releases com.reposilite:reposilite:3.6.9:all@fatjar
+jbang app install --java 25+ --name reposilite --repos https://maven.reposilite.com/releases com.reposilite:reposilite:3.6.9:all@fatjar
 ----
 
 If JBang's app directory is not already on your `PATH`, run `jbang app setup`

@@ -7,7 +7,7 @@ knowing which file to download or where it lives.
 == What does the name point to?
 
 The part before `@` is the command name. The catalog maps `hello` to
-`hello.java` in the same directory. The Java file requests Java 17 or newer.
+`hello.java` in the same directory. The Java file requests Java 25 or newer.
 
 ifdef::env-site[]
 .jbang-catalog.json

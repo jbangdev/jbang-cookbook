@@ -17,7 +17,7 @@ it calls `countPrimes` repeatedly, but how much work does that method do itself?
 ifdef::env-site[]
 [source,java]
 ----
-include::attachment$async-profiler/Example.java[lines="7..12",indent=0]
+include::attachment$async-profiler/Example.java[lines="3..10",indent=0]
 ----
 
 .Full source: Example.java
@@ -35,7 +35,7 @@ endif::[]
 
 Run this in a directory where you can write `profile.html`. You'll need a
 Linux or macOS platform supported by async-profiler. JBang downloads
-the agent and selects Java 17 or newer.
+the agent and selects Java 25 or newer.
 
 .Run directly from the URL
 [source,shell,subs="+attributes"]

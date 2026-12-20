@@ -13,7 +13,9 @@ by name from any directory. Edit the file and the command changes too.
 
 Here's the whole program. It asks
 https://www.jbang.dev/documentation/jbang/latest/installation.html[JBang]
-for Java 17 or newer and greets whoever you name.
+for Java 25 or newer and greets whoever you name. The arguments after
+the script name go straight to `void main(String[] args)`. You don't
+need to declare a class.
 
 ifdef::env-site[]
 .hello.java

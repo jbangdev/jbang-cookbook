@@ -14,7 +14,9 @@ runnable example. Tutorials about individual directives belong in the reference 
   `cookbook-url` attribute and enable attribute substitution in the shell block.
   Link local files when the reader needs to save or edit them. Say where
   to run each command. Never require a cookbook checkout.
-. Pin library versions and state the minimum Java version with `//JAVA`.
+. Start scripts with `//JAVA 25+` and pin library versions. Prefer compact source
+  files with `void main()` or `void main(String[] args)`. Use a named class
+  when a library needs one, as JMH does.
   Avoid credentials, paid services, and unnecessary dependencies.
   When bumping the pinned JBang version, update it everywhere it appears:
   the CI workflow, the Actions recipe's `workflow.yml`, and the container recipe's `Dockerfile`.
@@ -30,7 +32,7 @@ runnable example. Tutorials about individual directives belong in the reference 
 Test the documented commands in a fresh directory containing only the files a
 reader is told to save. For the Actions recipe, supply a sample project README.
 CI uses each recipe's directory as its working directory, or creates a disposable
-project, so its commands match that experience. Java checks run on Java 17 and 25.
+project, so its commands match that experience. Java checks run on Java 25 and 26.
 Reproduce those environments when changing Java requirements or annotation processing.
 
 The workflow checks CLI output, the reproducer's observation, catalog discovery,
